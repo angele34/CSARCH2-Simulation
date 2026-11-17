@@ -20,6 +20,10 @@ The machine has two parts:
 <a href="https://github.com/angele34/CSARCH2-simulation/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=YOUR_USERNAME/YOUR_REPO" alt="Contributors" />
 </a>
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for our Git, Issue, branch, commit, testing, and Merge Request workflow.
  
 ## Features
  
@@ -196,6 +200,7 @@ The video (5 to 8 minutes) demonstrates the program working correctly and covers
  
 - [e.g., Inputs are integers only; fractional values are not supported.]
 - [e.g., Very large bit sizes may slow down rendering of the step table.]
+
 ## References
  
 - [Link1]
