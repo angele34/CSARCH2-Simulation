@@ -1,0 +1,203 @@
+<h1 align="center">CSARCH2 Integer Memory Simulation Machine</h1>
+
+<p align="center">
+  <a href="[DEPLOYMENT_LINK]">Live Demo</a> ·
+  <a href="[YOUTUBE_LINK]">Video Walkthrough</a> ·
+  <a href="#test-cases-and-screenshots">Test Cases</a>
+</p>
+
+## Project Overview
+ 
+The **Integer Machine** is a web-based simulator for integer arithmetic and number-system conversion, built for CSARCH2. It shows how a computer represents and manipulates integers at the bit level. It does this by displaying every intermediate step of each operation, not just the final answer.
+ 
+The machine has two parts:
+ 
+1. **Decimal-to-Binary Converter**: converts a decimal integer into its unsigned and signed (two's complement) binary representations for a chosen bit width, with out-of-range error checking.
+2. **Arithmetic Unit**: performs **multiplication** using a sequential circuit binary multiplier and **division** using the non-restoring algorithm, showing the register contents at every step.
+ 
+## Team Members
+ 
+<a href="https://github.com/angele34/CSARCH2-simulation/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=YOUR_USERNAME/YOUR_REPO" alt="Contributors" />
+</a>
+ 
+## Features
+ 
+- Decimal to **unsigned** and **signed (two's complement)** binary conversion
+- Configurable data size from **2 bits up to 64 bits and beyond**
+- **Out-of-bounds detection** with clear error messages
+- Operands accepted in **decimal or binary** (decimal is converted to binary internally)
+- **Sequential circuit binary multiplier** with step-by-step register trace
+- **Non-restoring division** with step-by-step register trace
+- Final result shown in binary and decimal
+- Input validation (empty input, invalid characters, division by zero, operand too large for the chosen size)
+## Specifications
+ 
+### Machine 1: Integer Machine
+ 
+#### 1. Decimal to Binary Conversion
+ 
+| | Details |
+|---|---|
+| **Input** | A decimal number and a data size (in bits) |
+| **Output** | Unsigned binary and signed (two's complement) binary |
+| **Error checking** | Reports values that do not fit in the chosen bit width |
+ 
+Valid ranges for an *n*-bit data size:
+ 
+| Representation | Minimum | Maximum |
+|---|---|---|
+| Unsigned | `0` | `2^n - 1` |
+| Signed (two's complement) | `-2^(n-1)` | `2^(n-1) - 1` |
+ 
+For example, with 8 bits: unsigned is `0` to `255`, and signed is `-128` to `127`. A value such as `300` or `-5` (unsigned) produces an out-of-bounds error for that representation.
+ 
+#### 2. Multiplication and Division
+ 
+| | Details |
+|---|---|
+| **Input** | Two operands in decimal or binary, and a data size (in bits) |
+| **Operations** | Multiplication (sequential circuit binary multiplier) and division (non-restoring) |
+| **Output** | Step-by-step solution and the final result |
+ 
+## Algorithms
+ 
+### Sequential Circuit Binary Multiplier
+ 
+Uses the registers **A** (accumulator), **Q** (multiplier), **M** (multiplicand), a carry bit **C**, and a step counter **n**.
+ 
+For each of the *n* steps:
+ 
+1. If `Q0 = 1`, add `M` to `A`.
+2. Shift `C, A, Q` right by one bit.
+3. Decrement the counter.
+After *n* steps, the product is in `A:Q` (2n bits).
+ 
+**Sample trace** (`7 × 3`, 4 bits, unsigned):
+ 
+| Step | Action | C | A | Q |
+|------|--------|---|---|---|
+| Init | M = 0111 | 0 | 0000 | 0011 |
+| 1 | Q0 = 1: A = A + M, shift right | 0 | 0011 | 1001 |
+| 2 | Q0 = 1: A = A + M, shift right | 0 | 0101 | 0100 |
+| 3 | Q0 = 0: shift right | 0 | 0010 | 1010 |
+| 4 | Q0 = 0: shift right | 0 | 0001 | 0101 |
+ 
+**Result:** `A:Q = 0001 0101` = **21**
+ 
+### Non-Restoring Division
+ 
+Uses the registers **A** (remainder, initialized to 0), **Q** (dividend, becomes the quotient), and **M** (divisor).
+ 
+For each of the *n* steps:
+ 
+1. Shift `A:Q` left by one bit.
+2. If `A` is negative (sign bit = 1), add `M` to `A`; otherwise subtract `M` from `A`.
+3. If `A` is now non-negative, set `Q0 = 1`; otherwise set `Q0 = 0`.
+After *n* steps, if `A` is negative, add `M` to `A` once more to correct the remainder.
+ 
+**Result:** quotient in `Q`, remainder in `A`.
+ 
+## Tech Stack
+ 
+- **Language:** [Language1]
+- **Framework / Tooling:** [Framework1]
+- **Deployment:** Vercel
+## Getting Started
+ 
+### Run Locally
+ 
+```bash
+git clone https://github.com/angele34/CSARCH2-Simulation.git
+cd CSARCH2-Simulation
+npm install
+npm run dev
+```
+ 
+Then open the URL printed in the terminal (usually `http://localhost:5173`).
+ 
+### Use the Live Version
+ 
+Open the deployed site: **[DEPLOYMENT_LINK]**
+ 
+## How to Use
+ 
+1. **Converter:** enter a decimal number, choose a data size, and press **Convert**. The unsigned and signed binary results are shown, or an error if the value is out of range.
+2. **Multiplication / Division:** choose the input format (decimal or binary), enter both operands, choose a data size, select the operation, and press **Compute**. The step-by-step table and final result appear below.
+## Test Cases and Screenshots
+ 
+All screenshots are stored in [`/screenshots`](./screenshots).
+ 
+### Decimal to Binary
+ 
+| # | Category | Input | Bits | Expected | Screenshot |
+|---|----------|-------|------|----------|------------|
+| 1 | Normal | `13` | 8 | U: `00001101`, S: `00001101` | `screenshots/conv-01.png` |
+| 2 | Normal (negative) | `-13` | 8 | S: `11110011`, unsigned: error | `screenshots/conv-02.png` |
+| 3 | Edge (zero) | `0` | 8 | `00000000` | `screenshots/conv-03.png` |
+| 4 | Edge (max unsigned) | `255` | 8 | U: `11111111`, signed: error | `screenshots/conv-04.png` |
+| 5 | Edge (min signed) | `-128` | 8 | S: `10000000` | `screenshots/conv-05.png` |
+| 6 | Error (out of range) | `300` | 8 | Out-of-bounds error | `screenshots/conv-06.png` |
+| 7 | Edge (smallest size) | `1` | 2 | `01` | `screenshots/conv-07.png` |
+| 8 | Large size | [value] | 64 | [expected] | `screenshots/conv-08.png` |
+| 9 | Beyond 64 bits | [value] | [size] | [expected] | `screenshots/conv-09.png` |
+| 10 | Invalid input | `abc` | 8 | Validation error | `screenshots/conv-10.png` |
+ 
+### Multiplication
+ 
+| # | Category | Operand 1 | Operand 2 | Bits | Format | Screenshot |
+|---|----------|-----------|-----------|------|--------|------------|
+| 1 | Normal | `7` | `3` | 4 | Decimal | `screenshots/mul-01.png` |
+| 2 | Binary input | `0111` | `0011` | 4 | Binary | `screenshots/mul-02.png` |
+| 3 | Negative operand | [value] | [value] | [n] | Decimal | `screenshots/mul-03.png` |
+| 4 | Both negative | [value] | [value] | [n] | Decimal | `screenshots/mul-04.png` |
+| 5 | Multiply by zero | `5` | `0` | 4 | Decimal | `screenshots/mul-05.png` |
+| 6 | Multiply by one | `5` | `1` | 4 | Decimal | `screenshots/mul-06.png` |
+| 7 | Max values | [value] | [value] | [n] | Decimal | `screenshots/mul-07.png` |
+| 8 | Operand out of range | [value] | [value] | [n] | Decimal | `screenshots/mul-08.png` |
+ 
+### Division
+ 
+| # | Category | Dividend | Divisor | Bits | Format | Screenshot |
+|---|----------|----------|---------|------|--------|------------|
+| 1 | Normal | `7` | `2` | 4 | Decimal | `screenshots/div-01.png` |
+| 2 | Binary input | `0111` | `0010` | 4 | Binary | `screenshots/div-02.png` |
+| 3 | Exact division | `8` | `4` | 4 | Decimal | `screenshots/div-03.png` |
+| 4 | Negative dividend | [value] | [value] | [n] | Decimal | `screenshots/div-04.png` |
+| 5 | Negative divisor | [value] | [value] | [n] | Decimal | `screenshots/div-05.png` |
+| 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | `screenshots/div-06.png` |
+| 7 | Divide by zero | `5` | `0` | 4 | Decimal | `screenshots/div-07.png` |
+| 8 | Zero dividend | `0` | `5` | 4 | Decimal | `screenshots/div-08.png` |
+ 
+## Video Walkthrough
+ 
+[![Video Walkthrough](https://img.youtube.com/vi/[VIDEO_ID]/0.jpg)]([YOUTUBE_LINK])
+ 
+**Link:** [YOUTUBE_LINK]
+ 
+The video (5 to 8 minutes) demonstrates the program working correctly and covers normal cases, special cases, edge cases, and different inputs for all features.
+ 
+## Project Structure
+ 
+```
+[CSARCH2-Simulation]/
+├── src/
+│   ├── [converter file]      # decimal to unsigned/signed binary
+│   ├── [multiplier file]     # sequential circuit binary multiplier
+│   ├── [division file]       # non-restoring division
+│   └── [ui files]
+├── screenshots/              # test case screenshots
+├── index.html
+├── package.json
+└── README.md
+```
+ 
+## Limitations
+ 
+- [e.g., Inputs are integers only; fractional values are not supported.]
+- [e.g., Very large bit sizes may slow down rendering of the step table.]
+## References
+ 
+- [Link1]
+- [Link2]
+ 
