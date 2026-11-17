@@ -184,16 +184,23 @@ The video (5 to 8 minutes) demonstrates the program working correctly and covers
 ## Project Structure
  
 ```
-[CSARCH2-Simulation]/
+CSARCH2-Simulation/
 ├── src/
-│   ├── [converter file]      # decimal to unsigned/signed binary
-│   ├── [multiplier file]     # sequential circuit binary multiplier
-│   ├── [division file]       # non-restoring division
-│   └── [ui files]
-├── screenshots/              # test case screenshots
-├── index.html
-├── package.json
-└── README.md
+│   ├── main.ts                
+│   ├── style.css              # global styles 
+│   ├── core/                  # machine logic, no DOM code
+│   │   ├── converter/         # decimal > unsigned/signed binary, range checks
+│   │   ├── multiplier/        # sequential circuit binary multiplier
+│   │   ├── divider/           # non-restoring division
+│   │   └── types/             # shared types (e.g., the step-by-step trace format)
+│   ├── utils/                 # bit helpers, input parsing, validation
+│   └── ui/                    # forms, step tables, error messages
+├── tests/                     # test cases for the core logic
+├── screenshots/               # required test case screenshots
+├── index.html                 
+├── README.md
+├── CONTRIBUTING.md
+└── package.json
 ```
  
 ## Limitations
