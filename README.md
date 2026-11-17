@@ -103,10 +103,14 @@ After *n* steps, if `A` is negative, add `M` to `A` once more to correct the rem
 **Result:** quotient in `Q`, remainder in `A`.
  
 ## Tech Stack
- 
-- **Language:** [Language1]
-- **Framework / Tooling:** [Framework1]
-- **Deployment:** Vercel
+
+| Category | Technology |
+|----------|------------|
+| **Language** | TypeScript |
+| **Build tool / dev server** | Vite |
+| **Package manager** | npm (Node.js 20+) |
+| **Deployment** | Vercel |
+
 ## Getting Started
  
 ### Run Locally
