@@ -112,7 +112,6 @@ After *n* steps, if `A` is negative, add `M` to `A` once more to correct the rem
 |----------|------------|
 | **Language** | TypeScript |
 | **UI library** | React 19 |
-| **Styling** | Plain CSS, split into per-component files |
 | **Build tool / dev server** | Vite |
 | **Package manager** | npm (Node.js 20+) |
 | **Deployment** | Vercel |
@@ -211,11 +210,11 @@ CSARCH2-Simulation/
 ├── public/
 │   └── favicon.svg
 ├── src/
-│   ├── main.tsx                # React entry point
+│   ├── main.tsx                
 │   ├── App.tsx                 # page composition (background, header, sections, footer)
-│   ├── styles/                 # plain CSS, one file per area
-│   │   ├── index.css           # imports every file below, in order
-│   │   ├── base.css            # design tokens (CSS variables), resets, page shell
+│   ├── styles/                 
+│   │   ├── index.css           
+│   │   ├── base.css            
 │   │   ├── background.css      # ambient canvas and aurora glow
 │   │   ├── layout.css          # shared page width
 │   │   ├── header.css
@@ -223,20 +222,20 @@ CSARCH2-Simulation/
 │   │   ├── machine-preview.css
 │   │   ├── sections.css        # shared section headings
 │   │   ├── modules.css         # simulator cards
-│   │   ├── process.css        # how-it-works steps
+│   │   ├── process.css         # how-it-works steps
 │   │   ├── footer.css
-│   │   └── responsive.css      # media queries (must stay last)
-│   ├── ui/                     # React components
+│   │   └── responsive.css      
+│   ├── components/                     # React components
 │   │   ├── AmbientBits.tsx     # interactive 0/1 grid background (canvas)
-│   │   ├── BrandMark.tsx       # logo, used by header and footer
+│   │   ├── BrandMark.tsx       # logo 
 │   │   ├── Header.tsx
 │   │   ├── Footer.tsx
-│   │   ├── MachinePreview.tsx  # hero card showing a sample register trace
+│   │   ├── MachinePreview.tsx  # hero card
 │   │   └── sections/
 │   │       ├── Hero.tsx
 │   │       ├── Modules.tsx     # converter and multiplier/divider cards
 │   │       └── Process.tsx     # configure / execute / understand
-│   ├── core/                   # machine logic, no DOM or React code
+│   ├── core/                   # machine logic
 │   │   ├── converter/          # decimal > unsigned/signed binary, range checks
 │   │   ├── multiplier/         # sequential circuit binary multiplier
 │   │   ├── divider/            # non-restoring division
@@ -251,8 +250,6 @@ CSARCH2-Simulation/
 ├── CONTRIBUTING.md
 └── package.json
 ```
-
-Keep the algorithms in `src/core` free of React and DOM code so they can be tested on their own. `src/ui` only displays the results.
  
 ## Limitations
  
