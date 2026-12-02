@@ -1,0 +1,25 @@
+.ambient {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.28;
+}
+
+.aurora {
+  position: absolute;
+  z-index: 0;
+  top: 90px;
+  left: -10vw;
+  width: 85vw;
+  height: 610px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 13% 54%, rgba(239, 136, 111, 0.72), transparent 32%),
+    radial-gradient(ellipse at 55% 52%, rgba(44, 136, 226, 0.55), transparent 40%),
+    radial-gradient(ellipse at 72% 60%, rgba(19, 100, 178, 0.35), transparent 34%);
+  filter: blur(65px);
+  opacity: 0.7;
+}
