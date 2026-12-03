@@ -351,7 +351,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                     <tr>
                       <th>STEP</th>
                       <th>ACTION</th>
-                      {hasCarry && <th>C</th>}
+                      {hasCarry && <th>Q-1</th>}
                       <th>A</th>
                       <th>Q</th>
                     </tr>

@@ -5,6 +5,7 @@
  */
 import type { InputFormat, Signedness } from '../types/trace.ts';
 import { nonRestoringDivide } from '../divider/nonRestoring.ts';
+import { multiplySequential } from '../multiplier/sequentialMultiplier.ts';
 import { InputError, parseOperand } from '../../utils/bits.ts';
 
 const MIN_BITS = 2;
@@ -84,10 +85,42 @@ export function compute(inputs: Inputs): Outcome {
     const bits = parseBits(inputs.bitsText);
 
     if (inputs.operation === 'multiply') {
-      // TODO (multiplier owner): parse operands with operand(...) and return
-      // { kind: 'multiply', data: runMultiply(...) } like the divide branch below.
-      return { kind: 'error', operation: 'multiply', message: 'Multiplier logic is not implemented yet.' };
-    }
+  const result = multiplySequential({
+    multiplicand: inputs.a,
+    multiplier: inputs.b,
+    bitWidth: bits,
+    format: inputs.notation,
+  });
+
+  if (!result.success) {
+    throw new InputError(result.error);
+  }
+
+  const rows: TraceRow[] = result.steps.map((s) => ({
+    step: String(s.pass),
+    action: s.action,
+    c: s.QMinus1,
+    a: s.A,
+    q: s.Q,
+  }));
+
+  return {
+    kind: 'multiply',
+    data: {
+      bits,
+      multiplicandBinary: result.M,
+      multiplierBinary: result.Q,
+      rows,
+      productBinary: result.resultBinary,
+      productDecimal: result.resultDecimal.toString(),
+      notes: [
+        'Booth’s algorithm examines Q0 and Q-1 to determine whether to add M, subtract M, or perform no operation.',
+        'An arithmetic shift right is performed after each operation.',
+        `Check: ${result.multiplicandDecimal} × ${result.multiplierDecimal} = ${result.resultDecimal}.`,
+      ],
+    },
+  };
+}
     // Division is unsigned only, whatever the page's signed/unsigned toggle says
     // (the toggle is shared with the multiplier tab).
     const unsignedInputs: Inputs = { ...inputs, signedness: 'unsigned' };
