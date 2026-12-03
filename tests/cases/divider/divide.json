@@ -1,0 +1,371 @@
+{
+  "description": "Non-restoring division, UNSIGNED only: nonRestoringDivide(dividend: bigint, divisor: bigint, bits). Negative operands are out of range and must be rejected. Operand text is parsed by the caller, so text-parsing cases are skipped. ids div-01..div-08 follow the README table.",
+  "module": "src/core/divider/nonRestoring.ts",
+  "export": "nonRestoringDivide",
+  "oracle": "divider",
+  "defaults": {
+    "notation": "decimal",
+    "signedness": "unsigned"
+  },
+  "call": [
+    "$a:bigint",
+    "$b:bigint",
+    "$bits"
+  ],
+  "cases": [
+    {
+      "id": "div-01",
+      "name": "Normal 7 / 2",
+      "input": {
+        "a": "7",
+        "b": "2",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0011",
+        "quotientDecimal": "3",
+        "remainderBinary": "0001",
+        "remainderDecimal": "1"
+      }
+    },
+    {
+      "id": "div-02",
+      "name": "Binary input",
+      "input": {
+        "a": "0111",
+        "b": "0010",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect": {
+        "quotientBinary": "0011",
+        "quotientDecimal": "3",
+        "remainderBinary": "0001",
+        "remainderDecimal": "1"
+      }
+    },
+    {
+      "id": "div-03",
+      "name": "Exact division 8 / 4",
+      "input": {
+        "a": "8",
+        "b": "4",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0010",
+        "quotientDecimal": "2",
+        "remainderBinary": "0000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-04",
+      "name": "Negative dividend is rejected (unsigned only)",
+      "input": {
+        "a": "-7",
+        "b": "2",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-05",
+      "name": "Negative divisor is rejected (unsigned only)",
+      "input": {
+        "a": "7",
+        "b": "-2",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-06",
+      "name": "Dividend smaller than divisor",
+      "input": {
+        "a": "3",
+        "b": "7",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0000",
+        "quotientDecimal": "0",
+        "remainderBinary": "0011",
+        "remainderDecimal": "3"
+      }
+    },
+    {
+      "id": "div-07",
+      "name": "Divide by zero",
+      "input": {
+        "a": "5",
+        "b": "0",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-08",
+      "name": "Zero dividend",
+      "input": {
+        "a": "0",
+        "b": "5",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0000",
+        "quotientDecimal": "0",
+        "remainderBinary": "0000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-09",
+      "name": "Both operands negative are rejected (unsigned only)",
+      "input": {
+        "a": "-7",
+        "b": "-2",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-10",
+      "name": "Divide by one",
+      "input": {
+        "a": "15",
+        "b": "1",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "1111",
+        "quotientDecimal": "15",
+        "remainderBinary": "0000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-12",
+      "name": "Operand out of range (unsigned, too big)",
+      "input": {
+        "a": "16",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-12b",
+      "name": "Operand out of range (unsigned, negative)",
+      "input": {
+        "a": "-1",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-12c",
+      "name": "Invalid input: letters",
+      "input": {
+        "a": "abc",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-12d",
+      "name": "Invalid input: empty divisor",
+      "input": {
+        "a": "7",
+        "b": "",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-14",
+      "name": "8 bits: 200 / 7",
+      "input": {
+        "a": "200",
+        "b": "7",
+        "bits": 8
+      },
+      "expect": {
+        "quotientBinary": "00011100",
+        "quotientDecimal": "28",
+        "remainderBinary": "00000100",
+        "remainderDecimal": "4"
+      }
+    },
+    {
+      "id": "div-15",
+      "name": "64 bits: max / 3",
+      "input": {
+        "a": "18446744073709551615",
+        "b": "3",
+        "bits": 64
+      },
+      "expect": {
+        "quotientBinary": "0101010101010101010101010101010101010101010101010101010101010101",
+        "quotientDecimal": "6148914691236517205",
+        "remainderBinary": "0000000000000000000000000000000000000000000000000000000000000000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-16",
+      "name": "Smallest size: 3 / 2",
+      "input": {
+        "a": "3",
+        "b": "2",
+        "bits": 2
+      },
+      "expect": {
+        "quotientBinary": "01",
+        "quotientDecimal": "1",
+        "remainderBinary": "01",
+        "remainderDecimal": "1"
+      }
+    },
+    {
+      "id": "div-17",
+      "name": "Equal operands",
+      "input": {
+        "a": "9",
+        "b": "9",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0001",
+        "quotientDecimal": "1",
+        "remainderBinary": "0000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-18",
+      "name": "Divide by zero in binary",
+      "input": {
+        "a": "0101",
+        "b": "0000",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-19",
+      "name": "Bit width 1 is too small",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": 1
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-20",
+      "name": "Bit width 0",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": 0
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-21",
+      "name": "Divisor out of range",
+      "input": {
+        "a": "3",
+        "b": "16",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-22",
+      "name": "Max / max",
+      "input": {
+        "a": "15",
+        "b": "15",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0001",
+        "quotientDecimal": "1",
+        "remainderBinary": "0000",
+        "remainderDecimal": "0"
+      }
+    },
+    {
+      "id": "div-23",
+      "name": "Max / 2",
+      "input": {
+        "a": "15",
+        "b": "2",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0111",
+        "quotientDecimal": "7",
+        "remainderBinary": "0001",
+        "remainderDecimal": "1"
+      }
+    },
+    {
+      "id": "div-24",
+      "name": "Divisor with the top bit set",
+      "input": {
+        "a": "13",
+        "b": "9",
+        "bits": 4
+      },
+      "expect": {
+        "quotientBinary": "0001",
+        "quotientDecimal": "1",
+        "remainderBinary": "0100",
+        "remainderDecimal": "4"
+      }
+    },
+    {
+      "id": "div-25",
+      "name": "Negative dividend, minus one",
+      "input": {
+        "a": "-1",
+        "b": "1",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-26",
+      "name": "Dividend above max for the size",
+      "input": {
+        "a": "16",
+        "b": "1",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "div-27",
+      "name": "Binary operand longer than the size",
+      "input": {
+        "a": "10000",
+        "b": "1",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": true
+    }
+  ],
+  "fields": {
+    "quotientBinary": "quotientBin",
+    "quotientDecimal": "quotient",
+    "remainderBinary": "remainderBin",
+    "remainderDecimal": "remainder"
+  }
+}

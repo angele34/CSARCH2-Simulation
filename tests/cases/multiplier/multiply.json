@@ -1,0 +1,622 @@
+{
+  "description": "Sequential circuit multiplier (the team implemented Booth's algorithm, signed operands). Product has 2n bits. Cases marked unsigned are skipped because multiplySequential has no unsigned mode. ids mul-01..mul-08 follow the README table.",
+  "module": "src/core/multiplier/sequentialMultiplier.ts",
+  "export": "multiplySequential",
+  "oracle": "multiplier",
+  "defaults": {
+    "notation": "decimal",
+    "signedness": "signed"
+  },
+  "call": [
+    {
+      "multiplicand": "$a",
+      "multiplier": "$b",
+      "bitWidth": "$bits",
+      "format": "$notation"
+    }
+  ],
+  "fields": {
+    "productBinary": "resultBinary",
+    "productDecimal": "resultDecimal"
+  },
+  "supports": {
+    "signedness": [
+      "signed"
+    ]
+  },
+  "trace": {
+    "field": "steps",
+    "oracle": "booth",
+    "signedness": [
+      "signed"
+    ]
+  },
+  "cases": [
+    {
+      "id": "mul-01",
+      "name": "Normal 7 x 3",
+      "input": {
+        "a": "7",
+        "b": "3",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00010101",
+        "productDecimal": "21"
+      }
+    },
+    {
+      "id": "mul-01-shiftadd-trace",
+      "name": "README shift-and-add trace (C, A, Q) of 7 x 3, unsigned",
+      "input": {
+        "a": "7",
+        "b": "3",
+        "bits": 4,
+        "signedness": "unsigned"
+      },
+      "expect": {
+        "rows": [
+          {
+            "c": "0",
+            "a": "0000",
+            "q": "0011"
+          },
+          {
+            "c": "0",
+            "a": "0011",
+            "q": "1001"
+          },
+          {
+            "c": "0",
+            "a": "0101",
+            "q": "0100"
+          },
+          {
+            "c": "0",
+            "a": "0010",
+            "q": "1010"
+          },
+          {
+            "c": "0",
+            "a": "0001",
+            "q": "0101"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mul-01-trace",
+      "name": "Booth register trace of 7 x 3 (checked by hand)",
+      "input": {
+        "a": "7",
+        "b": "3",
+        "bits": 4
+      },
+      "expect": {
+        "steps": [
+          {
+            "pass": 0,
+            "A": "0000",
+            "Q": "0011",
+            "QMinus1": "0"
+          },
+          {
+            "pass": 1,
+            "A": "1100",
+            "Q": "1001",
+            "QMinus1": "1"
+          },
+          {
+            "pass": 2,
+            "A": "1110",
+            "Q": "0100",
+            "QMinus1": "1"
+          },
+          {
+            "pass": 3,
+            "A": "0010",
+            "Q": "1010",
+            "QMinus1": "0"
+          },
+          {
+            "pass": 4,
+            "A": "0001",
+            "Q": "0101",
+            "QMinus1": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mul-02",
+      "name": "Binary input",
+      "input": {
+        "a": "0111",
+        "b": "0011",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect": {
+        "productBinary": "00010101",
+        "productDecimal": "21"
+      }
+    },
+    {
+      "id": "mul-03",
+      "name": "Negative operand",
+      "input": {
+        "a": "-3",
+        "b": "5",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "11110001",
+        "productDecimal": "-15"
+      }
+    },
+    {
+      "id": "mul-04",
+      "name": "Both negative",
+      "input": {
+        "a": "-3",
+        "b": "-2",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00000110",
+        "productDecimal": "6"
+      }
+    },
+    {
+      "id": "mul-05",
+      "name": "Multiply by zero",
+      "input": {
+        "a": "5",
+        "b": "0",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00000000",
+        "productDecimal": "0"
+      }
+    },
+    {
+      "id": "mul-06",
+      "name": "Multiply by one",
+      "input": {
+        "a": "5",
+        "b": "1",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00000101",
+        "productDecimal": "5"
+      }
+    },
+    {
+      "id": "mul-06b",
+      "name": "Multiply by minus one",
+      "input": {
+        "a": "5",
+        "b": "-1",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "11111011",
+        "productDecimal": "-5"
+      }
+    },
+    {
+      "id": "mul-07",
+      "name": "Min signed x min signed",
+      "input": {
+        "a": "-8",
+        "b": "-8",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "01000000",
+        "productDecimal": "64"
+      }
+    },
+    {
+      "id": "mul-07b",
+      "name": "Max signed values",
+      "input": {
+        "a": "7",
+        "b": "7",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00110001",
+        "productDecimal": "49"
+      }
+    },
+    {
+      "id": "mul-07d",
+      "name": "Min signed x max signed",
+      "input": {
+        "a": "-8",
+        "b": "7",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "11001000",
+        "productDecimal": "-56"
+      }
+    },
+    {
+      "id": "mul-07e",
+      "name": "Max signed x min signed",
+      "input": {
+        "a": "7",
+        "b": "-8",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "11001000",
+        "productDecimal": "-56"
+      }
+    },
+    {
+      "id": "mul-07f",
+      "name": "Min signed x one",
+      "input": {
+        "a": "-8",
+        "b": "1",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "11111000",
+        "productDecimal": "-8"
+      }
+    },
+    {
+      "id": "mul-07g",
+      "name": "Min signed x minus one",
+      "input": {
+        "a": "-8",
+        "b": "-1",
+        "bits": 4
+      },
+      "expect": {
+        "productBinary": "00001000",
+        "productDecimal": "8"
+      }
+    },
+    {
+      "id": "mul-07u",
+      "name": "Max unsigned values",
+      "input": {
+        "a": "15",
+        "b": "15",
+        "bits": 4,
+        "signedness": "unsigned"
+      },
+      "expect": {
+        "productBinary": "11100001",
+        "productDecimal": "225"
+      }
+    },
+    {
+      "id": "mul-08",
+      "name": "Operand out of range (signed, too big)",
+      "input": {
+        "a": "8",
+        "b": "1",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08b",
+      "name": "Operand out of range (signed, too small)",
+      "input": {
+        "a": "1",
+        "b": "-9",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08bu",
+      "name": "Operand out of range (unsigned, negative)",
+      "input": {
+        "a": "-1",
+        "b": "3",
+        "bits": 4,
+        "signedness": "unsigned"
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08e",
+      "name": "Invalid input: letters",
+      "input": {
+        "a": "abc",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08f",
+      "name": "Invalid input: empty",
+      "input": {
+        "a": "",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08g",
+      "name": "Binary operand longer than the data size",
+      "input": {
+        "a": "10101",
+        "b": "1",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08h",
+      "name": "Invalid binary digits",
+      "input": {
+        "a": "012",
+        "b": "1",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08i",
+      "name": "Invalid input: fraction",
+      "input": {
+        "a": "1.5",
+        "b": "3",
+        "bits": 4
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-08u",
+      "name": "Operand out of range (unsigned, too big)",
+      "input": {
+        "a": "16",
+        "b": "3",
+        "bits": 4,
+        "signedness": "unsigned"
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-09",
+      "name": "8 bits, max x max (unsigned)",
+      "input": {
+        "a": "255",
+        "b": "255",
+        "bits": 8,
+        "signedness": "unsigned"
+      },
+      "expect": {
+        "productBinary": "1111111000000001",
+        "productDecimal": "65025"
+      }
+    },
+    {
+      "id": "mul-09a",
+      "name": "8 bits, signed max x max",
+      "input": {
+        "a": "127",
+        "b": "127",
+        "bits": 8
+      },
+      "expect": {
+        "productBinary": "0011111100000001",
+        "productDecimal": "16129"
+      }
+    },
+    {
+      "id": "mul-09a2",
+      "name": "8 bits, signed min x min",
+      "input": {
+        "a": "-128",
+        "b": "-128",
+        "bits": 8
+      },
+      "expect": {
+        "productBinary": "0100000000000000",
+        "productDecimal": "16384"
+      }
+    },
+    {
+      "id": "mul-09b",
+      "name": "Smallest size (unsigned)",
+      "input": {
+        "a": "3",
+        "b": "3",
+        "bits": 2,
+        "signedness": "unsigned"
+      },
+      "expect": {
+        "productBinary": "1001",
+        "productDecimal": "9"
+      }
+    },
+    {
+      "id": "mul-09b2",
+      "name": "Smallest size, signed min x min",
+      "input": {
+        "a": "-2",
+        "b": "-2",
+        "bits": 2
+      },
+      "expect": {
+        "productBinary": "0100",
+        "productDecimal": "4"
+      }
+    },
+    {
+      "id": "mul-09b3",
+      "name": "Smallest size, signed min x one",
+      "input": {
+        "a": "-2",
+        "b": "1",
+        "bits": 2
+      },
+      "expect": {
+        "productBinary": "1110",
+        "productDecimal": "-2"
+      }
+    },
+    {
+      "id": "mul-09c",
+      "name": "64 bits, max x max (unsigned)",
+      "input": {
+        "a": "18446744073709551615",
+        "b": "18446744073709551615",
+        "bits": 64,
+        "signedness": "unsigned"
+      },
+      "expect": {
+        "productBinary": "11111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000001",
+        "productDecimal": "340282366920938463426481119284349108225"
+      }
+    },
+    {
+      "id": "mul-09c2",
+      "name": "64 bits, signed max x max",
+      "input": {
+        "a": "9223372036854775807",
+        "b": "9223372036854775807",
+        "bits": 64
+      },
+      "expect": {
+        "productBinary": "00111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000001",
+        "productDecimal": "85070591730234615847396907784232501249"
+      }
+    },
+    {
+      "id": "mul-09c3",
+      "name": "64 bits, signed min x min",
+      "input": {
+        "a": "-9223372036854775808",
+        "b": "-9223372036854775808",
+        "bits": 64
+      },
+      "expect": {
+        "productBinary": "01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "productDecimal": "85070591730234615865843651857942052864"
+      }
+    },
+    {
+      "id": "mul-09c4",
+      "name": "64 bits, signed min x max",
+      "input": {
+        "a": "-9223372036854775808",
+        "b": "9223372036854775807",
+        "bits": 64
+      },
+      "expect": {
+        "productBinary": "11000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000",
+        "productDecimal": "-85070591730234615856620279821087277056"
+      }
+    },
+    {
+      "id": "mul-09d",
+      "name": "Short binary operand is rejected (must be exactly n bits)",
+      "input": {
+        "a": "11",
+        "b": "0101",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": "exactly"
+    },
+    {
+      "id": "mul-09d2",
+      "name": "Short second binary operand is rejected",
+      "input": {
+        "a": "0011",
+        "b": "101",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect_error": "exactly"
+    },
+    {
+      "id": "mul-09e",
+      "name": "Binary operands read as two's complement",
+      "input": {
+        "a": "1000",
+        "b": "0010",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect": {
+        "productBinary": "11110000",
+        "productDecimal": "-16"
+      }
+    },
+    {
+      "id": "mul-09f",
+      "name": "Both binary operands negative",
+      "input": {
+        "a": "1111",
+        "b": "1110",
+        "bits": 4,
+        "notation": "binary"
+      },
+      "expect": {
+        "productBinary": "00000010",
+        "productDecimal": "2"
+      }
+    },
+    {
+      "id": "mul-10",
+      "name": "Bit width 1 is too small",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": 1
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-10b",
+      "name": "Bit width 0",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": 0
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-10c",
+      "name": "Bit width not an integer",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": 4.5
+      },
+      "expect_error": true
+    },
+    {
+      "id": "mul-10d",
+      "name": "Negative bit width",
+      "input": {
+        "a": "1",
+        "b": "1",
+        "bits": -4
+      },
+      "expect_error": true
+    }
+  ],
+  "rules": {
+    "binary_exact_length": true
+  }
+}

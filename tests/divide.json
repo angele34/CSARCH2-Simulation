@@ -1,0 +1,577 @@
+{
+  "description": "Decimal -> unsigned and signed (two's complement) binary. ids conv-01..conv-10 match the README test table and the screenshots/conv-NN.png names.",
+  "module": "src/core/converter/decimalToBinary.ts",
+  "export": "convertDecimalToBinary",
+  "oracle": "converter",
+  "call": [
+    "$decimal",
+    "$bits"
+  ],
+  "cases": [
+    {
+      "id": "conv-01",
+      "name": "Normal positive",
+      "input": {
+        "decimal": "13",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-02",
+      "name": "Normal negative (unsigned must be out of range)",
+      "input": {
+        "decimal": "-13",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "11110011",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-03",
+      "name": "Edge: zero",
+      "input": {
+        "decimal": "0",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00000000",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00000000",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-04",
+      "name": "Edge: max unsigned",
+      "input": {
+        "decimal": "255",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "11111111",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-05",
+      "name": "Edge: min signed",
+      "input": {
+        "decimal": "-128",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "10000000",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-06",
+      "name": "Out of range for both",
+      "input": {
+        "decimal": "300",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-07",
+      "name": "Edge: smallest size",
+      "input": {
+        "decimal": "1",
+        "bits": 2
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "01",
+          "minValue": "0",
+          "maxValue": "3"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "01",
+          "minValue": "-2",
+          "maxValue": "1"
+        }
+      }
+    },
+    {
+      "id": "conv-08",
+      "name": "64-bit max unsigned",
+      "input": {
+        "decimal": "18446744073709551615",
+        "bits": 64
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "1111111111111111111111111111111111111111111111111111111111111111",
+          "minValue": "0",
+          "maxValue": "18446744073709551615"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-9223372036854775808",
+          "maxValue": "9223372036854775807"
+        }
+      }
+    },
+    {
+      "id": "conv-08b",
+      "name": "64-bit min signed",
+      "input": {
+        "decimal": "-9223372036854775808",
+        "bits": 64
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "18446744073709551615"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "1000000000000000000000000000000000000000000000000000000000000000",
+          "minValue": "-9223372036854775808",
+          "maxValue": "9223372036854775807"
+        }
+      }
+    },
+    {
+      "id": "conv-09",
+      "name": "Beyond 64 bits (65)",
+      "input": {
+        "decimal": "256",
+        "bits": 65
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00000000000000000000000000000000000000000000000000000000100000000",
+          "minValue": "0",
+          "maxValue": "36893488147419103231"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00000000000000000000000000000000000000000000000000000000100000000",
+          "minValue": "-18446744073709551616",
+          "maxValue": "18446744073709551615"
+        }
+      }
+    },
+    {
+      "id": "conv-09b",
+      "name": "Beyond 64 bits (128, max signed)",
+      "input": {
+        "decimal": "170141183460469231731687303715884105727",
+        "bits": 128
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "minValue": "0",
+          "maxValue": "340282366920938463463374607431768211455"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "minValue": "-170141183460469231731687303715884105728",
+          "maxValue": "170141183460469231731687303715884105727"
+        }
+      }
+    },
+    {
+      "id": "conv-10",
+      "name": "Invalid input: letters",
+      "input": {
+        "decimal": "abc",
+        "bits": 8
+      },
+      "expect_error": "Invalid decimal"
+    },
+    {
+      "id": "conv-11",
+      "name": "Invalid input: empty",
+      "input": {
+        "decimal": "",
+        "bits": 8
+      },
+      "expect_error": "empty"
+    },
+    {
+      "id": "conv-12",
+      "name": "Invalid input: fraction",
+      "input": {
+        "decimal": "12.5",
+        "bits": 8
+      },
+      "expect_error": "Invalid decimal"
+    },
+    {
+      "id": "conv-13",
+      "name": "Invalid input: scientific notation",
+      "input": {
+        "decimal": "1e3",
+        "bits": 8
+      },
+      "expect_error": "Invalid decimal"
+    },
+    {
+      "id": "conv-14",
+      "name": "Bit width 1 is too small",
+      "input": {
+        "decimal": "1",
+        "bits": 1
+      },
+      "expect_error": "at least 2"
+    },
+    {
+      "id": "conv-15",
+      "name": "Bit width 0",
+      "input": {
+        "decimal": "1",
+        "bits": 0
+      },
+      "expect_error": "at least 2"
+    },
+    {
+      "id": "conv-16",
+      "name": "Bit width not a number",
+      "input": {
+        "decimal": "1",
+        "bits": "abc"
+      },
+      "expect_error": "Invalid bit width"
+    },
+    {
+      "id": "conv-17",
+      "name": "Negative bit width",
+      "input": {
+        "decimal": "1",
+        "bits": -8
+      },
+      "expect_error": "Invalid bit width"
+    },
+    {
+      "id": "conv-18",
+      "name": "Bit width above the supported maximum",
+      "input": {
+        "decimal": "1",
+        "bits": 1000001
+      },
+      "expect_error": "cannot exceed"
+    },
+    {
+      "id": "conv-19",
+      "name": "Explicit plus sign",
+      "input": {
+        "decimal": "+13",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-20",
+      "name": "Surrounding spaces are ignored",
+      "input": {
+        "decimal": " 13 ",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00001101",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-21",
+      "name": "Negative zero",
+      "input": {
+        "decimal": "-0",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "00000000",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "00000000",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-22",
+      "name": "Edge: max signed",
+      "input": {
+        "decimal": "127",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "01111111",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "01111111",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-23",
+      "name": "Edge: just above max signed",
+      "input": {
+        "decimal": "128",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "10000000",
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-24",
+      "name": "Edge: just below min signed",
+      "input": {
+        "decimal": "-129",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-25",
+      "name": "Edge: just above max unsigned",
+      "input": {
+        "decimal": "256",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-26",
+      "name": "Minus one",
+      "input": {
+        "decimal": "-1",
+        "bits": 8
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "255"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "11111111",
+          "minValue": "-128",
+          "maxValue": "127"
+        }
+      }
+    },
+    {
+      "id": "conv-27",
+      "name": "2 bits: min signed",
+      "input": {
+        "decimal": "-2",
+        "bits": 2
+      },
+      "expect": {
+        "unsigned": {
+          "valid": false,
+          "binary": null,
+          "minValue": "0",
+          "maxValue": "3"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "10",
+          "minValue": "-2",
+          "maxValue": "1"
+        }
+      }
+    },
+    {
+      "id": "conv-28",
+      "name": "2 bits: max unsigned",
+      "input": {
+        "decimal": "3",
+        "bits": 2
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "11",
+          "minValue": "0",
+          "maxValue": "3"
+        },
+        "signed": {
+          "valid": false,
+          "binary": null,
+          "minValue": "-2",
+          "maxValue": "1"
+        }
+      }
+    },
+    {
+      "id": "conv-29",
+      "name": "Many bits, small value",
+      "input": {
+        "decimal": "5",
+        "bits": 100
+      },
+      "expect": {
+        "unsigned": {
+          "valid": true,
+          "binary": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101",
+          "minValue": "0",
+          "maxValue": "1267650600228229401496703205375"
+        },
+        "signed": {
+          "valid": true,
+          "binary": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101",
+          "minValue": "-633825300114114700748351602688",
+          "maxValue": "633825300114114700748351602687"
+        }
+      }
+    }
+  ]
+}
