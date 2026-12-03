@@ -20,6 +20,8 @@ const SHIELDED_SELECTOR = [
   ".process-steps",
   ".site-footer",
   ".button",
+  ".tool-panel",
+  ".page .chip-row",
 ].join(",");
 
 type Cell = {
@@ -327,6 +329,11 @@ export function AmbientBits({ variant }: { variant: Direction }) {
       schedule();
     });
 
+    // Results appearing or growing on the tool pages move the dimmed areas too.
+    const resizeObserver =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onScroll);
+    resizeObserver?.observe(document.body);
+
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -334,6 +341,7 @@ export function AmbientBits({ variant }: { variant: Direction }) {
 
     return () => {
       cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);

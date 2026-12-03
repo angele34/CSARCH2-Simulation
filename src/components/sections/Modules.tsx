@@ -1,3 +1,5 @@
+import { Link } from "../../router";
+
 export function Modules() {
   return (
     <section className="modules section-shell" id="modules" aria-labelledby="modules-title">
@@ -36,7 +38,7 @@ export function Modules() {
             Convert decimal to unsigned and signed binary for 2 to 64+ bits, with out-of-range
             detection.
           </p>
-          <a href="#top">OPEN CONVERTER <span aria-hidden="true">↗</span></a>
+          <Link to="/converter">OPEN CONVERTER <span aria-hidden="true">↗</span></Link>
         </article>
         <article
           className="module-card module-card--arithmetic"
@@ -55,7 +57,7 @@ export function Modules() {
             Sequential shift-and-add multiplication and non-restoring division, shown clock cycle
             by clock cycle. Accepts decimal or binary operands.
           </p>
-          <a href="#top">OPEN MULTIPLIER &amp; DIVIDER <span aria-hidden="true">↗</span></a>
+          <Link to="/multiplier-divider">OPEN MULTIPLIER &amp; DIVIDER <span aria-hidden="true">↗</span></Link>
         </article>
       </div>
       <div className="feature-chips" aria-label="Simulator features">
