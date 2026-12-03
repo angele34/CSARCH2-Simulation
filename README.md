@@ -17,12 +17,31 @@ The machine has two parts:
  
 ## Team Members
 
-| <a href="https://github.com/angele34"><img src="https://wsrv.nl/?url=github.com/angele34.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Angel Arwen E. Reyes"/><br /><sub><b>Angel Arwen E. Reyes</b></sub></a> | <a href="https://github.com/andreajadyntan"><img src="https://wsrv.nl/?url=github.com/andreajadyntan.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Andrea Jadyn K. Tan"/><br /><sub><b>Andrea Jadyn K. Tan</b></sub></a> | <a href="https://github.com/anieguo-collab"><img src="https://wsrv.nl/?url=github.com/anieguo-collab.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Anie H. Guo"/><br /><sub><b>Anie H. Guo</b></sub></a> | <a href="https://github.com/La-sinn"><img src="https://wsrv.nl/?url=github.com/La-sinn.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Mark Canoso"/><br /><sub><b>Mark Canoso</b></sub></a> | <a href="https://github.com/SavageFiend76"><img src="https://wsrv.nl/?url=github.com/SavageFiend76.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Ulrich Maeko L. Gonzales"/><br /><sub><b>Ulrich Maeko L. Gonzales</b></sub></a> |
-| :---: | :---: | :---: | :---: | :---: |
+<p align="center">
+  <a href="https://github.com/angele34"><img src="https://wsrv.nl/?url=github.com/angele34.png&w=130&h=95&fit=contain&mask=circle" width="130" alt="Angel Arwen E. Reyes"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/andreajadyntan"><img src="https://wsrv.nl/?url=github.com/andreajadyntan.png&w=130&h=95&fit=contain&mask=circle" width="130" alt="Andrea Jadyn K. Tan"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/anieguo-collab"><img src="https://wsrv.nl/?url=github.com/anieguo-collab.png&w=130&h=95&fit=contain&mask=circle" width="130" alt="Anie H. Guo"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/La-sinn"><img src="https://wsrv.nl/?url=github.com/La-sinn.png&w=130&h=95&fit=contain&mask=circle" width="130" alt="Mark Canoso"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/SavageFiend76"><img src="https://wsrv.nl/?url=github.com/SavageFiend76.png&w=130&h=95&fit=contain&mask=circle" width="130" alt="Ulrich Maeko L. Gonzales"/></a>
+  <br />
+  <a href="https://github.com/angele34"><img src="https://placehold.co/130x32/0d1117/ffffff/png?text=Angel+Reyes&font=roboto" width="130" alt="Angel Arwen E. Reyes"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/andreajadyntan"><img src="https://placehold.co/130x32/0d1117/ffffff/png?text=Andrea+Tan&font=roboto" width="130" alt="Andrea Jadyn K. Tan"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/anieguo-collab"><img src="https://placehold.co/130x32/0d1117/ffffff/png?text=Anie+Guo&font=roboto" width="130" alt="Anie H. Guo"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/La-sinn"><img src="https://placehold.co/130x32/0d1117/ffffff/png?text=Mark+Canoso&font=roboto" width="130" alt="Mark Canoso"/></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/SavageFiend76"><img src="https://placehold.co/130x32/0d1117/ffffff/png?text=Ulrich+Gonzales&font=roboto" width="130" alt="Ulrich Maeko L. Gonzales"/></a>
+</p>
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for our Git, Issue, branch, commit, testing, and Merge Request workflow.
+Check out [CONTRIBUTING.md](CONTRIBUTING.md) for our Git, Issue, branch, commit, testing, and Merge Request workflow.
  
 ## Features
  
