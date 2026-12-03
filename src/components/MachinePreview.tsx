@@ -13,59 +13,59 @@ export function MachinePreview() {
 
       <div className="preview-equation" style={{ paddingBlock: "22px" }}>
         <div>
-          <span>OPERAND A</span>
-          <strong>7</strong>
-          <code>0111</code>
+          <span>MULTIPLICAND (M)</span>
+          <strong>4</strong>
+          <code>0100</code>
         </div>
         <b>×</b>
         <div>
-          <span>OPERAND B</span>
-          <strong>3</strong>
-          <code>0011</code>
+          <span>MULTIPLIER (Q)</span>
+          <strong>5</strong>
+          <code>0101</code>
         </div>
         <b>=</b>
         <div className="equation-result">
-          <span>PRODUCT</span>
-          <strong>21</strong>
-          <code>0001 0101</code>
+          <span>PRODUCT (AQ)</span>
+          <strong>20</strong>
+          <code>0001 0100</code>
         </div>
       </div>
 
       <div className="register-heading">
         <span>REGISTER TRACE</span>
-        <span>CLK 01 / 04</span>
+        <span>PASS 01 / 04</span>
       </div>
       <div className="registers">
         <div>
-          <span>C</span>
-          <strong>0</strong>
-        </div>
-        <div>
           <span>A</span>
-          <strong>0011</strong>
+          <strong>1110</strong>
         </div>
         <div>
           <span>Q</span>
-          <strong>1001</strong>
+          <strong>0010</strong>
+        </div>
+        <div>
+          <span>Q₋₁</span>
+          <strong>1</strong>
         </div>
       </div>
       <div className="operation-line">
         <span className="operation-pulse" />
-        Q₀ = 1 <span>→</span> ADD <span>→</span> SHIFT RIGHT
+        Q₀Q₋₁ = 10 <span>→</span> A ← A − M <span>→</span> ASR
       </div>
       <div className="division-teaser">
         <div>
           <span>NON-RESTORING / DIVISION PREVIEW</span>
-          <strong>13 ÷ 3</strong>
+          <strong>7 ÷ 3</strong>
         </div>
         <dl>
           <div>
             <dt>A</dt>
-            <dd>0001</dd>
+            <dd>00001</dd>
           </div>
           <div>
             <dt>Q</dt>
-            <dd>0100</dd>
+            <dd>010</dd>
           </div>
           <div>
             <dt>M</dt>
