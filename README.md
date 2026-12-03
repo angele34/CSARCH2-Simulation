@@ -88,39 +88,41 @@ For example, with 8 bits: unsigned is `0` to `255`, and signed is `-128` to `127
  
 ### Sequential Circuit Binary Multiplier
  
-Uses the registers **A** (accumulator), **Q** (multiplier), **M** (multiplicand), a carry bit **C**, and a step counter **n**.
+Uses signed two's complement representation with registers **A** (accumulator, initialized to `0`), **Q** (multiplier), **M** (multiplicand), and a 1-bit auxiliary register **Q₋₁** (initialized to `0`).
  
-For each of the *n* steps:
+For each of the *n* bits of the multiplier:
  
-1. If `Q0 = 1`, add `M` to `A`.
-2. Shift `C, A, Q` right by one bit.
-3. Decrement the counter.
+1. Inspect the bit pair `Q₀Q₋₁`:
+   - If `Q₀Q₋₁ = 01`, perform `A ← A + M`.
+   - If `Q₀Q₋₁ = 10`, perform `A ← A − M`.
+   - If `Q₀Q₋₁ = 00` or `11`, perform no arithmetic operation.
+2. Perform an **Arithmetic Shift Right (ASR)** across `A`, `Q`, and `Q₋₁` (preserving the sign bit of `A`).
 
-After *n* steps, the product is in `A:Q` (2n bits).
+After *n* passes, the signed 2*n*-bit product is contained in the register combination `A:Q`.
  
-**Sample trace** (`7 × 3`, 4 bits, unsigned):
+**Sample trace** (`0100 × 0101`, i.e., `4 × 5`, 4 bits):
  
-| Step | Action | C | A | Q |
-|------|--------|---|---|---|
-| Init | M = 0111 | 0 | 0000 | 0011 |
-| 1 | Q0 = 1: A = A + M, shift right | 0 | 0011 | 1001 |
-| 2 | Q0 = 1: A = A + M, shift right | 0 | 0101 | 0100 |
-| 3 | Q0 = 0: shift right | 0 | 0010 | 1010 |
-| 4 | Q0 = 0: shift right | 0 | 0001 | 0101 |
+| Pass | Action | A | Q | Q₋₁ |
+|------|--------|---|---|-----|
+| Init | M = 0100, −M = 1100 | 0000 | 0101 | 0 |
+| 1 | Q₀Q₋₁ = 10: A ← A − M, then ASR | 1110 | 0010 | 1 |
+| 2 | Q₀Q₋₁ = 01: A ← A + M, then ASR | 0001 | 0001 | 0 |
+| 3 | Q₀Q₋₁ = 10: A ← A − M, then ASR | 1110 | 1000 | 1 |
+| 4 | Q₀Q₋₁ = 01: A ← A + M, then ASR | 0001 | 0100 | 0 |
  
-**Result:** `A:Q = 0001 0101` = **21**
+**Result:** `A:Q = 0001 0100` = **20**
  
 ### Non-Restoring Division
  
-Uses the registers **A** (remainder, initialized to 0), **Q** (dividend, becomes the quotient), and **M** (divisor).
+Uses unsigned operands with registers **A** (partial remainder, initialized to `0` with 1 extra sign bit, making it *n* + 1 bits wide), **Q** (dividend, becomes the quotient), and **M** (divisor, *n* + 1 bits wide).
  
-For each of the *n* steps:
+For each of the *n* bits of the dividend `Q`:
  
-1. Shift `A:Q` left by one bit.
-2. If `A` is negative (sign bit = 1), add `M` to `A`; otherwise subtract `M` from `A`.
-3. If `A` is now non-negative, set `Q0 = 1`; otherwise set `Q0 = 0`.
+1. Check the sign of `A` (MSB $A_n$) before shifting, then shift `A:Q` left by one bit.
+2. If `A` was negative ($A_n = 1$), add `M` (`A ← A + M`); otherwise subtract `M` (`A ← A − M`).
+3. Set `Q₀` to the complement of the new MSB of `A` ($\overline{A_n}$: `1` if `A ≥ 0`, `0` if `A < 0`).
 
-After *n* steps, if `A` is negative, add `M` to `A` once more to correct the remainder.
+After *n* passes, if the final value in `A` is negative ($A_n = 1$), perform one restoration step: `A ← A + M`.
  
 **Result:** quotient in `Q`, remainder in `A`.
  
@@ -275,10 +277,12 @@ CSARCH2-Simulation/
  
 ## Limitations
  
-- [e.g., Inputs are integers only; fractional values are not supported.]
-- [e.g., Very large bit sizes may slow down rendering of the step table.]
+- Inputs must be integers; fractional and floating-point values are not supported.
+- Non-restoring division operates on unsigned integers (`0` to $2^n - 1$); negative operands are rejected as out of range.
+- Sequential multiplication uses signed two's complement representation ($-2^{n-1}$ to $2^{n-1} - 1$), and binary inputs must be entered at the exact selected bit width *n*.
+- Data sizes are capped at 256 bits in the Arithmetic Unit (and 1,000,000 bits in the Converter) to keep browser rendering responsive.
 
 ## References
  
-- [Link1]
-- [Link2]
+- Uy, R. L. *CSARCH Lecture Series: Sequential Circuit Binary Multiplier (NLec 17)*. College of Computer Studies, De La Salle University – Manila.
+- Uy, R. L. *CSARCH Lecture Series: Non-Restoring Division (NLec 19)*. College of Computer Studies, De La Salle University – Manila.
