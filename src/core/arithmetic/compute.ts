@@ -82,24 +82,26 @@ function operand(label: string, text: string, inputs: Inputs, bits: number): big
 export function compute(inputs: Inputs): Outcome {
   try {
     const bits = parseBits(inputs.bitsText);
-    const mode = inputs.signedness;
 
     if (inputs.operation === 'multiply') {
       // TODO (multiplier owner): parse operands with operand(...) and return
       // { kind: 'multiply', data: runMultiply(...) } like the divide branch below.
       return { kind: 'error', operation: 'multiply', message: 'Multiplier logic is not implemented yet.' };
     }
-    const dividend = operand('Dividend', inputs.a, inputs, bits);
-    const divisor = operand('Divisor', inputs.b, inputs, bits);
-    return { kind: 'divide', data: runDivide(dividend, divisor, bits, mode) };
+    // Division is unsigned only, whatever the page's signed/unsigned toggle says
+    // (the toggle is shared with the multiplier tab).
+    const unsignedInputs: Inputs = { ...inputs, signedness: 'unsigned' };
+    const dividend = operand('Dividend', inputs.a, unsignedInputs, bits);
+    const divisor = operand('Divisor', inputs.b, unsignedInputs, bits);
+    return { kind: 'divide', data: runDivide(dividend, divisor, bits) };
   } catch (e) {
     if (e instanceof InputError) return { kind: 'error', operation: inputs.operation, message: e.message };
     throw e;
   }
 }
 
-function runDivide(dividend: bigint, divisor: bigint, bits: number, mode: Signedness): DivisionOutput {
-  const r = nonRestoringDivide(dividend, divisor, bits, mode);
+function runDivide(dividend: bigint, divisor: bigint, bits: number): DivisionOutput {
+  const r = nonRestoringDivide(dividend, divisor, bits);
 
   const rows: TraceRow[] = [
     { step: 'Init', action: 'A = 0, Q = dividend, M = divisor', a: r.init.A, q: r.init.Q },
@@ -120,24 +122,21 @@ function runDivide(dividend: bigint, divisor: bigint, bits: number, mode: Signed
     });
   }
   if (r.finalCorrection) {
-    rows.push({ step: 'Fix', action: 'A < 0: A = A + M (remainder correction)', a: r.finalCorrection.after, q: r.quotientMagnitudeBin });
+    rows.push({ step: 'Fix', action: 'A < 0: A = A + M (remainder correction)', a: r.finalCorrection.after, q: r.quotientBin });
   }
 
   const notes = [
     'A and M are n+1 bits wide so the sign of A stays visible. The sign of A is read before each shift.',
-  ];
-  if (r.preparation) notes.push(r.preparation.note);
-  notes.push(
     r.finalCorrection
       ? 'A was negative after the last step, so one correction (A = A + M) gave the remainder.'
       : 'A was non-negative after the last step, so no remainder correction was needed.',
-  );
-  notes.push(`Check: ${r.quotient} × ${divisor} + ${r.remainder} = ${dividend}.`);
+    `Check: ${r.quotient} × ${divisor} + ${r.remainder} = ${dividend}.`,
+  ];
 
   return {
     bits,
-    divisorBinary: r.preparation ? r.preparation.divisorMagnitudeBin : r.divisorBin,
-    dividendBinary: r.preparation ? r.preparation.dividendMagnitudeBin : r.dividendBin,
+    divisorBinary: r.divisorBin,
+    dividendBinary: r.dividendBin,
     rows,
     quotientBinary: r.quotientBin,
     quotientDecimal: r.quotient.toString(),

@@ -1,36 +1,41 @@
-import type { DivisionResult, DivisionStep, Registers, Signedness } from '../types/trace.ts';
+/**
+ * Non-restoring division for unsigned integers, built from n register steps.
+ *
+ * Registers
+ *   A : (n+1) bits, partial remainder, starts at 0
+ *   Q : n bits, starts as the dividend, ends as the quotient
+ *   M : (n+1) bits, the divisor (the extra bit keeps A's sign bit meaningful)
+ *
+ * Repeat n times
+ *   1. Look at the sign of A (BEFORE shifting).
+ *   2. Shift A:Q left by one bit.
+ *   3. If A was negative: A = A + M, otherwise A = A - M.
+ *   4. If A is now >= 0 set Q0 = 1, otherwise Q0 = 0.
+ * After n steps, if A < 0 do one correction: A = A + M.
+ * The quotient is in Q and the remainder is in A.
+ */
+import type { DivisionResult, DivisionStep, Registers } from '../types/trace.ts';
 import { InputError, assertBits, mask, rangeOf, toBits } from '../../utils/bits.ts';
 
-export function nonRestoringDivide(
-  dividend: bigint,
-  divisor: bigint,
-  bits: number,
-  mode: Signedness,
-): DivisionResult {
+export function nonRestoringDivide(dividend: bigint, divisor: bigint, bits: number): DivisionResult {
   assertBits(bits);
 
-  const { min, max } = rangeOf(bits, mode);
+  // Operands must fit in n bits unsigned: 0 .. 2^n - 1
+  const { min, max } = rangeOf(bits, 'unsigned');
   for (const [name, v] of [['Dividend', dividend], ['Divisor', divisor]] as const) {
     if (v < min || v > max) {
-      throw new InputError(`${name} ${v} is out of range for ${bits}-bit ${mode} (${min} to ${max}).`);
+      throw new InputError(`${name} ${v} is out of range for ${bits}-bit unsigned (${min} to ${max}).`);
     }
   }
   if (divisor === 0n) throw new InputError('Division by zero is undefined.');
-  if (mode === 'signed' && dividend === min && divisor === -1n) {
-    throw new InputError(`Overflow: ${min} / -1 = ${-min} does not fit in ${bits}-bit signed.`);
-  }
-
-  const abs = (v: bigint) => (v < 0n ? -v : v);
-  const dMag = mode === 'signed' ? abs(dividend) : dividend; // fits in n bits even for -2^(n-1)
-  const vMag = mode === 'signed' ? abs(divisor) : divisor;
 
   const w = bits + 1; // width of A and M
   const wMask = mask(w);
-  const isNeg = (a: bigint) => ((a >> BigInt(bits)) & 1n) === 1n;
+  const isNeg = (a: bigint) => ((a >> BigInt(bits)) & 1n) === 1n; // top bit of the (n+1)-bit A
 
   let A = 0n;
-  let Q = dMag;
-  const M = vMag;
+  let Q = dividend;
+  const M = divisor;
 
   const snap = (): Registers => ({ A: toBits(A, w), Q: toBits(Q, bits) });
   const init = { A: toBits(A, w), Q: toBits(Q, bits), M: toBits(M, w) };
@@ -45,7 +50,7 @@ export function nonRestoringDivide(
     Q = (Q << 1n) & mask(bits);
     const afterShift = snap();
 
-    // 3. add or subtract M
+    // 3. add or subtract M depending on the sign A had before the shift
     const operation = negBefore ? 'add' : 'subtract';
     A = (negBefore ? A + M : A - M) & wMask;
     const afterOperation = snap();
@@ -81,41 +86,18 @@ export function nonRestoringDivide(
     };
   }
 
-  const qMag = Q;
-  const rMag = A;
-
-  let quotient = qMag;
-  let remainder = rMag;
-  if (mode === 'signed') {
-    if ((dividend < 0n) !== (divisor < 0n)) quotient = -qMag;
-    if (dividend < 0n) remainder = -rMag;
-  }
-
   return {
-    mode,
     bits,
     dividend,
     divisor,
     dividendBin: toBits(dividend, bits),
     divisorBin: toBits(divisor, bits),
-    preparation:
-      mode === 'signed'
-        ? {
-            dividendMagnitudeBin: toBits(dMag, bits),
-            divisorMagnitudeBin: toBits(vMag, bits),
-            note:
-              'Signed mode: divide the magnitudes, then quotient sign = sign(dividend) XOR sign(divisor), ' +
-              'and the remainder takes the sign of the dividend.',
-          }
-        : null,
     init,
     steps,
     finalCorrection,
-    quotientMagnitudeBin: toBits(qMag, bits),
-    remainderMagnitudeBin: toBits(rMag, bits),
-    quotient,
-    remainder,
-    quotientBin: toBits(quotient, bits),
-    remainderBin: toBits(remainder, bits),
+    quotient: Q,
+    remainder: A,
+    quotientBin: toBits(Q, bits),
+    remainderBin: toBits(A, bits),
   };
 }

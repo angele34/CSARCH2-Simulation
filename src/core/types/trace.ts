@@ -32,32 +32,17 @@ export interface DivisionStep {
 }
 
 export interface DivisionResult {
-  mode: Signedness;
   bits: number;
-  /** The operands as the user entered them (after parsing). */
   dividend: bigint;
   divisor: bigint;
   /** Binary strings of the operands (n bits). */
   dividendBin: string;
   divisorBin: string;
-  /**
-   * Signed mode only: the magnitudes actually fed to the unsigned core,
-   * plus a note on how the signs are restored at the end. Null in unsigned mode.
-   */
-  preparation: null | {
-    dividendMagnitudeBin: string;
-    divisorMagnitudeBin: string;
-    note: string;
-  };
-  /** Initial registers: A = 0 (n+1 bits), Q = dividend magnitude, M = divisor magnitude (n+1 bits). */
+  /** Initial registers: A = 0 (n+1 bits), Q = dividend (n bits), M = divisor (n+1 bits). */
   init: { A: string; Q: string; M: string };
   steps: DivisionStep[];
   /** Present only when A was negative after the last step. */
   finalCorrection: null | { before: string; after: string; explanation: string };
-  /** Unsigned-core results (magnitudes), as binary strings. */
-  quotientMagnitudeBin: string;
-  remainderMagnitudeBin: string;
-  /** Final results with signs applied. */
   quotient: bigint;
   remainder: bigint;
   quotientBin: string;

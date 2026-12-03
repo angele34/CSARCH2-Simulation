@@ -12,55 +12,6 @@ import {
 
 export type { Operation };
 
-type Notation = "decimal" | "binary";
-type Signedness = "unsigned" | "signed";
-
-interface TraceRow {
-  step: string;
-  action: string;
-  c?: string;
-  a: string;
-  q: string;
-}
-
-interface MultiplicationOutput {
-  bits: number;
-  multiplicandBinary: string;
-  multiplierBinary: string;
-  rows: TraceRow[];
-  productBinary: string;
-  productDecimal: string;
-  notes: string[];
-}
-
-interface DivisionOutput {
-  bits: number;
-  divisorBinary: string;
-  dividendBinary: string;
-  rows: TraceRow[];
-  quotientBinary: string;
-  quotientDecimal: string;
-  remainderBinary: string;
-  remainderDecimal: string;
-  notes: string[];
-}
-
-/** What the last "Compute" produced. Errors remember which operation they belong to. */
-type Outcome =
-  | { kind: "error"; operation: Operation; message: string }
-  | { kind: "multiply"; data: MultiplicationOutput }
-  | { kind: "divide"; data: DivisionOutput };
-
-/** Everything the form collects. */
-interface Inputs {
-  operation: Operation;
-  notation: Notation;
-  signedness: Signedness;
-  bitsText: string;
-  a: string;
-  b: string;
-}
-
 const MIN_BITS = 2;
 const MAX_BITS = 256;
 const SIZE_PRESETS = [4, 8, 16, 32, 64];
@@ -73,13 +24,6 @@ function groupBits(bin: string, size = 4): string {
   }
   return groups.join(" ");
 }
-
-/**
- * Validates the form and runs the chosen operation.
- * @param inputs the current form values
- * @returns a finished result or a readable error
- */
-
 
 /** The operation an outcome belongs to. */
 function outcomeOperation(outcome: Outcome): Operation {
@@ -225,18 +169,20 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
             />
           </div>
 
-          <div className="field">
-            <span className="field-caption">INTERPRETATION</span>
-            <Segmented
-              label="Interpretation"
-              value={signedness}
-              onChange={setSignedness}
-              options={[
-                { value: "unsigned", text: "UNSIGNED" },
-                { value: "signed", text: "SIGNED" },
-              ]}
-            />
-          </div>
+          {isMultiply && (
+            <div className="field">
+              <span className="field-caption">INTERPRETATION</span>
+              <Segmented
+                label="Interpretation"
+                value={signedness}
+                onChange={setSignedness}
+                options={[
+                  { value: "unsigned", text: "UNSIGNED" },
+                  { value: "signed", text: "SIGNED" },
+                ]}
+              />
+            </div>
+          )}
 
           <div className="field">
             <label htmlFor="arith-a">{labelA}</label>
@@ -288,8 +234,10 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
           </div>
 
           <p className="tool-hint">
-            Binary operands may be shorter than the data size (they are zero-padded). In signed
-            mode the pattern is read as two&apos;s complement.
+            Binary operands may be shorter than the data size (they are zero-padded).
+            {isMultiply
+              ? " In signed mode the pattern is read as two's complement."
+              : " Division works on unsigned values (0 to 2^n \u2212 1)."}
           </p>
 
           <button className="button button--primary" type="submit">
