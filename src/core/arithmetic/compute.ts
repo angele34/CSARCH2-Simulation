@@ -4,6 +4,7 @@
  * rows the step table renders. No React / DOM code here.
  */
 import type { InputFormat, Signedness } from '../types/trace.ts';
+import { multiplySequential } from '../multiplier/sequentialMultiplier.ts';
 import { nonRestoringDivide } from '../divider/nonRestoring.ts';
 import { InputError, parseOperand } from '../../utils/bits.ts';
 
@@ -18,6 +19,7 @@ export interface TraceRow {
   step: string;
   action: string;
   c?: string;
+  qMinus1?: string;
   a: string;
   q: string;
 }
@@ -26,6 +28,7 @@ export interface MultiplicationOutput {
   bits: number;
   multiplicandBinary: string;
   multiplierBinary: string;
+  negMBinary: string;
   rows: TraceRow[];
   productBinary: string;
   productDecimal: string;
@@ -84,10 +87,9 @@ export function compute(inputs: Inputs): Outcome {
     const bits = parseBits(inputs.bitsText);
 
     if (inputs.operation === 'multiply') {
-      // TODO (multiplier owner): parse operands with operand(...) and return
-      // { kind: 'multiply', data: runMultiply(...) } like the divide branch below.
-      return { kind: 'error', operation: 'multiply', message: 'Multiplier logic is not implemented yet.' };
+      return { kind: 'multiply', data: runMultiply(inputs.a, inputs.b, bits, inputs.notation) };
     }
+
     // Division is unsigned only, whatever the page's signed/unsigned toggle says
     // (the toggle is shared with the multiplier tab).
     const unsignedInputs: Inputs = { ...inputs, signedness: 'unsigned' };
@@ -98,6 +100,50 @@ export function compute(inputs: Inputs): Outcome {
     if (e instanceof InputError) return { kind: 'error', operation: inputs.operation, message: e.message };
     throw e;
   }
+}
+
+function runMultiply(
+  multiplicand: string,
+  multiplier: string,
+  bits: number,
+  format: Notation
+): MultiplicationOutput {
+  const res = multiplySequential({
+    multiplicand,
+    multiplier,
+    bitWidth: bits,
+    format,
+  });
+
+  if (!res.success) {
+    throw new InputError(res.error ?? 'Invalid multiplication input.');
+  }
+
+  const rows: TraceRow[] = res.steps.map((s) => ({
+    step: s.pass === 0 ? 'Init' : String(s.pass),
+    action: s.action,
+    c: s.QMinus1, // Kept on `c` temporarily so existing table rendering works immediately
+    qMinus1: s.QMinus1,
+    a: s.A,
+    q: s.Q,
+  }));
+
+  const notes = [
+    `Signed two's complement representation (M = ${res.M}, −M = ${res.negM}, Q = ${res.Q}).`,
+    'Each pass inspects Q₀Q₋₁ (01 → A ← A + M, 10 → A ← A − M) followed by an Arithmetic Shift Right (ASR) across A, Q, and Q₋₁.',
+    `Check: ${res.multiplicandDecimal} × ${res.multiplierDecimal} = ${res.resultDecimal} (${bits * 2}-bit product in A:Q).`,
+  ];
+
+  return {
+    bits,
+    multiplicandBinary: res.M,
+    multiplierBinary: res.Q,
+    negMBinary: res.negM,
+    rows,
+    productBinary: res.resultBinary,
+    productDecimal: res.resultDecimal.toString(),
+    notes,
+  };
 }
 
 function runDivide(dividend: bigint, divisor: bigint, bits: number): DivisionOutput {
