@@ -21,6 +21,7 @@ The machine has two parts:
 |:--:|:--:|
 | ![ui-3](screenshots/ui/ui-3.png) | ![ui-4](screenshots/ui/ui-4.png) |
 | ![ui-5](screenshots/ui/ui-5.png) | ![ui-6](screenshots/ui/ui-6.png) |
+| ![ui-6](screenshots/ui/ui-7.png) | ![ui-6](screenshots/ui/ui-8.png) |
  
 ## Team Members
 
