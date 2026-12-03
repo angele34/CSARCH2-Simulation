@@ -1,7 +1,16 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "../router";
+import {
+  compute,
+  type Operation,
+  type Notation,
+  type Signedness,
+  type TraceRow,
+  type Outcome,
+  type Inputs,
+} from "../core/arithmetic/compute.ts";
 
-export type Operation = "multiply" | "divide";
+export type { Operation };
 
 type Notation = "decimal" | "binary";
 type Signedness = "unsigned" | "signed";
@@ -70,14 +79,7 @@ function groupBits(bin: string, size = 4): string {
  * @param inputs the current form values
  * @returns a finished result or a readable error
  */
-function compute(inputs: Inputs): Outcome {
-  // TODO: Wire up operand parsing, validation, and multiply/divide logic here.
-  return {
-    kind: "error",
-    operation: inputs.operation,
-    message: `${inputs.operation === "multiply" ? "Multiplier" : "Divider"} logic is not implemented yet.`,
-  };
-}
+
 
 /** The operation an outcome belongs to. */
 function outcomeOperation(outcome: Outcome): Operation {
