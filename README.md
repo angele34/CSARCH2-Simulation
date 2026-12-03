@@ -17,8 +17,8 @@ The machine has two parts:
  
 ## Team Members
  
-<a href="https://github.com/angele34/CSARCH2-simulation/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=YOUR_USERNAME/YOUR_REPO" alt="Contributors" />
+<a href="https://github.com/angele34/CSARCH2-Simulation/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=angele34/CSARCH2-Simulation" alt="Contributors" />
 </a>
 
 ## Contributing
@@ -35,6 +35,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for our Git, Issue, branch, commit, testi
 - **Non-restoring division** with step-by-step register trace
 - Final result shown in binary and decimal
 - Input validation (empty input, invalid characters, division by zero, operand too large for the chosen size)
+- Responsive landing page with an interactive bit-grid background (respects `prefers-reduced-motion`)
+
 ## Specifications
  
 ### Machine 1: Integer Machine
@@ -75,6 +77,7 @@ For each of the *n* steps:
 1. If `Q0 = 1`, add `M` to `A`.
 2. Shift `C, A, Q` right by one bit.
 3. Decrement the counter.
+
 After *n* steps, the product is in `A:Q` (2n bits).
  
 **Sample trace** (`7 × 3`, 4 bits, unsigned):
@@ -98,6 +101,7 @@ For each of the *n* steps:
 1. Shift `A:Q` left by one bit.
 2. If `A` is negative (sign bit = 1), add `M` to `A`; otherwise subtract `M` from `A`.
 3. If `A` is now non-negative, set `Q0 = 1`; otherwise set `Q0 = 0`.
+
 After *n* steps, if `A` is negative, add `M` to `A` once more to correct the remainder.
  
 **Result:** quotient in `Q`, remainder in `A`.
@@ -107,6 +111,7 @@ After *n* steps, if `A` is negative, add `M` to `A` once more to correct the rem
 | Category | Technology |
 |----------|------------|
 | **Language** | TypeScript |
+| **UI library** | React 19 |
 | **Build tool / dev server** | Vite |
 | **Package manager** | npm (Node.js 20+) |
 | **Deployment** | Vercel |
@@ -123,6 +128,18 @@ npm run dev
 ```
  
 Then open the URL printed in the terminal (usually `http://localhost:5173`).
+
+### Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start the Vite dev server with hot reload |
+| `npm run build` | Type-check with `tsc`, then create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+
+### Deployment
+
+The site is deployed on Vercel. Import the repository and use the **Vite** framework preset (build command `npm run build`, output directory `dist`).
  
 ### Use the Live Version
  
@@ -132,6 +149,7 @@ Open the deployed site: **[DEPLOYMENT_LINK]**
  
 1. **Converter:** enter a decimal number, choose a data size, and press **Convert**. The unsigned and signed binary results are shown, or an error if the value is out of range.
 2. **Multiplication / Division:** choose the input format (decimal or binary), enter both operands, choose a data size, select the operation, and press **Compute**. The step-by-step table and final result appear below.
+
 ## Test Cases and Screenshots
  
 All screenshots are stored in [`/screenshots`](./screenshots).
@@ -189,19 +207,45 @@ The video (5 to 8 minutes) demonstrates the program working correctly and covers
  
 ```
 CSARCH2-Simulation/
+├── public/
+│   └── favicon.svg
 ├── src/
-│   ├── main.ts                
-│   ├── style.css              # global styles 
-│   ├── core/                  # machine logic, no DOM code
-│   │   ├── converter/         # decimal > unsigned/signed binary, range checks
-│   │   ├── multiplier/        # sequential circuit binary multiplier
-│   │   ├── divider/           # non-restoring division
-│   │   └── types/             # shared types (e.g., the step-by-step trace format)
-│   ├── utils/                 # bit helpers, input parsing, validation
-│   └── ui/                    # forms, step tables, error messages
-├── tests/                     # test cases for the core logic
-├── screenshots/               # required test case screenshots
-├── index.html                 
+│   ├── main.tsx                
+│   ├── App.tsx                 # page composition (background, header, sections, footer)
+│   ├── styles/                 
+│   │   ├── index.css           
+│   │   ├── base.css            
+│   │   ├── background.css      # ambient canvas and aurora glow
+│   │   ├── layout.css          # shared page width
+│   │   ├── header.css
+│   │   ├── hero.css
+│   │   ├── machine-preview.css
+│   │   ├── sections.css        # shared section headings
+│   │   ├── modules.css         # simulator cards
+│   │   ├── process.css         # how-it-works steps
+│   │   ├── footer.css
+│   │   └── responsive.css      
+│   ├── components/                     # React components
+│   │   ├── AmbientBits.tsx     # interactive 0/1 grid background (canvas)
+│   │   ├── BrandMark.tsx       # logo 
+│   │   ├── Header.tsx
+│   │   ├── Footer.tsx
+│   │   ├── MachinePreview.tsx  # hero card
+│   │   └── sections/
+│   │       ├── Hero.tsx
+│   │       ├── Modules.tsx     # converter and multiplier/divider cards
+│   │       └── Process.tsx     # configure / execute / understand
+│   ├── core/                   # machine logic
+│   │   ├── converter/          # decimal > unsigned/signed binary, range checks
+│   │   ├── multiplier/         # sequential circuit binary multiplier
+│   │   ├── divider/            # non-restoring division
+│   │   └── types/              # shared types (e.g., the step-by-step trace format)
+│   └── utils/                  # bit helpers, input parsing, validation
+├── tests/                      # test cases for the core logic
+├── screenshots/                # required test case screenshots
+├── index.html
+├── vite.config.ts
+├── tsconfig.json
 ├── README.md
 ├── CONTRIBUTING.md
 └── package.json
@@ -216,4 +260,3 @@ CSARCH2-Simulation/
  
 - [Link1]
 - [Link2]
- 

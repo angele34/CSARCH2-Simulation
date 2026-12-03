@@ -1,0 +1,37 @@
+.modules,
+.process {
+  position: relative;
+  z-index: 2;
+  padding: 96px 0;
+  border-top: 1px solid var(--line);
+}
+
+.process {
+  padding-bottom: 72px;
+}
+
+.section-intro {
+  margin-bottom: 56px;
+}
+
+.section-index {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.section-intro h2 {
+  margin: 0;
+  font-size: clamp(38px, 4vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.section-intro > div > p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
