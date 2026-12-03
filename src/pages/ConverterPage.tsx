@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
+import {convertDecimalToBinary, MAX_BIT_WIDTH,} from "../core/converter/decimalToBinary";
 
 const MIN_BITS = 2;
-const MAX_BITS = 256;
+const MAX_BITS = MAX_BIT_WIDTH;
 
 /** Data sizes offered as one-click shortcuts. */
 const SIZE_PRESETS = [4, 8, 16, 32, 64, 128];
@@ -42,9 +43,51 @@ function groupBits(bin: string, size = 4): string {
  * @param _value decimal text from the input field
  * @param _bitsText data-size text from the input field
  */
-function run(_value: string, _bitsText: string): Result<ConversionOutput> {
-  // TODO: Wire up your bit-width validation and decimal-to-binary conversion logic here.
-  return { ok: false, error: "Converter logic is not implemented yet." };
+function run(value: string, bitsText: string): Result<ConversionOutput> {
+  try {
+    const result = convertDecimalToBinary(value, bitsText);
+
+    const unsigned: Representation = result.unsigned.valid
+      ? {
+          ok: true,
+          binary: result.unsigned.binary!,
+          range: `${result.unsigned.minValue} to ${result.unsigned.maxValue}`,
+        }
+      : {
+          ok: false,
+          error: result.unsigned.error!,
+          range: `${result.unsigned.minValue} to ${result.unsigned.maxValue}`,
+        };
+
+    const signed: Representation = result.signed.valid
+      ? {
+          ok: true,
+          binary: result.signed.binary!,
+          range: `${result.signed.minValue} to ${result.signed.maxValue}`,
+        }
+      : {
+          ok: false,
+          error: result.signed.error!,
+          range: `${result.signed.minValue} to ${result.signed.maxValue}`,
+        };
+
+    return {
+      ok: true,
+      value: {
+        decimal: result.decimalValue,
+        bits: result.bitWidth,
+        unsigned,
+        signed,
+      },
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error
+        ? error.message
+        : "An unexpected error occurred.",
+    };
+  }
 }
 
 /** One result card: the binary string, or the reason the value doesn't fit. */
