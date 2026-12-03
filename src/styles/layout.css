@@ -1,0 +1,6 @@
+.site-header,
+.hero,
+.section-shell {
+  width: min(1320px, calc(100% - 72px));
+  margin-inline: auto;
+}
