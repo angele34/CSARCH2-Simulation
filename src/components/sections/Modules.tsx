@@ -48,14 +48,14 @@ export function Modules() {
             <span>MULTIPLIER &amp; DIVIDER</span>
             <span>STEP TRACE</span>
           </div>
-          <pre className="mini-trace" aria-label="7 times 3 multiplier trace">{`CLK  C   A      Q      ACTION
-00   0  0000   0011   LOAD
-01   0  0011   1001   ADD, SHR
-02   0  0101   0100   ADD, SHR`}</pre>
+          <pre className="mini-trace" aria-label="4 times 5 sequential multiplier trace">{`PASS  A      Q      Q₋₁  ACTION
+00    0000   0101   0    INIT
+01    1110   0010   1    SUB, ASR
+02    0001   0001   0    ADD, ASR`}</pre>
           <h3>Multiplier &amp; Divider</h3>
           <p>
-            Sequential shift-and-add multiplication and non-restoring division, shown clock cycle
-            by clock cycle. Accepts decimal or binary operands.
+            Sequential circuit binary multiplication (Booth&apos;s algorithm) and non-restoring
+            division, shown pass by pass. Accepts decimal or binary operands.
           </p>
           <Link to="/multiplier-divider">OPEN MULTIPLIER &amp; DIVIDER <span aria-hidden="true">↗</span></Link>
         </article>

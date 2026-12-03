@@ -14,7 +14,7 @@ export type { Operation };
 
 const MIN_BITS = 2;
 const MAX_BITS = 256;
-const SIZE_PRESETS = [4, 8, 16, 32, 64];
+const SIZE_PRESETS = [4, 8, 16, 32, 64, 128];
 
 /** Groups a binary string in blocks of `size` digits counted from the right. */
 function groupBits(bin: string, size = 4): string {
@@ -76,10 +76,10 @@ function ResultCard({ label, binary, decimal }: { label: string; binary: string;
  */
 export function ArithmeticPage({ operation }: { operation: Operation }) {
   const [notation, setNotation] = useState<Notation>("decimal");
-  const [signedness, setSignedness] = useState<Signedness>("unsigned");
+  const [signedness] = useState<Signedness>("signed");
   const [bitsText, setBitsText] = useState("4");
-  const [a, setA] = useState(operation === "multiply" ? "7" : "13");
-  const [b, setB] = useState("3");
+  const [a, setA] = useState(operation === "multiply" ? "4" : "13");
+  const [b, setB] = useState(operation === "multiply" ? "5" : "3");
 
   const current = (): Inputs => ({ operation, notation, signedness, bitsText, a, b });
 
@@ -125,7 +125,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
   const isMultiply = operation === "multiply";
   const labelA = isMultiply ? "Multiplicand (M)" : "Dividend (Q)";
   const labelB = isMultiply ? "Multiplier (Q)" : "Divisor (M)";
-  const hasCarry = outcome.kind === "multiply";
+  const hasQMinus1 = outcome.kind === "multiply";
   // Only show a result that belongs to the operation currently selected.
   const matches = outcomeOperation(outcome) === operation;
 
@@ -134,11 +134,11 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
       <div className="section-intro">
         <p className="section-index">MULTIPLIER &amp; DIVIDER</p>
         <div>
-          <h2>{isMultiply ? "Sequential multiplier." : "Non-restoring divider."}</h2>
+          <h2>{isMultiply ? "Sequential circuit binary multiplier." : "Non-restoring divider."}</h2>
           <p>
             {isMultiply
-              ? "Shift-and-add multiplication with the C, A, Q registers shown at every clock cycle."
-              : "Non-restoring division with the A and Q registers shown at every clock cycle."}
+              ? "Signed two's complement multiplication (Booth's algorithm) with the A, Q, and Q₋₁ registers shown at every pass."
+              : "Unsigned non-restoring division with the A and Q registers shown at every pass."}
           </p>
         </div>
       </div>
@@ -169,21 +169,6 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
             />
           </div>
 
-          {isMultiply && (
-            <div className="field">
-              <span className="field-caption">INTERPRETATION</span>
-              <Segmented
-                label="Interpretation"
-                value={signedness}
-                onChange={setSignedness}
-                options={[
-                  { value: "unsigned", text: "UNSIGNED" },
-                  { value: "signed", text: "SIGNED" },
-                ]}
-              />
-            </div>
-          )}
-
           <div className="field">
             <label htmlFor="arith-a">{labelA}</label>
             <input
@@ -192,7 +177,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
               onChange={(event) => setA(event.target.value)}
               autoComplete="off"
               spellCheck={false}
-              placeholder={notation === "decimal" ? "e.g. 7" : "e.g. 0111"}
+              placeholder={notation === "decimal" ? "e.g. -3" : "e.g. 0100"}
             />
           </div>
 
@@ -204,7 +189,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
               onChange={(event) => setB(event.target.value)}
               autoComplete="off"
               spellCheck={false}
-              placeholder={notation === "decimal" ? "e.g. 3" : "e.g. 0011"}
+              placeholder={notation === "decimal" ? "e.g. 5" : "e.g. 0101"}
             />
           </div>
 
@@ -234,10 +219,9 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
           </div>
 
           <p className="tool-hint">
-            Binary operands may be shorter than the data size (they are zero-padded).
             {isMultiply
-              ? " In signed mode the pattern is read as two's complement."
-              : " Division works on unsigned values (0 to 2^n \u2212 1)."}
+              ? "Signed two's complement (−2^(n−1) to 2^(n−1) − 1). Binary operands must be exactly n bits long."
+              : "Unsigned integers only (0 to 2^n − 1). Binary operands shorter than n bits are zero-padded on the left."}
           </p>
 
           <button className="button button--primary" type="submit">
@@ -268,6 +252,11 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                       : outcome.data.divisorBinary,
                   )}
                 </span>
+                {outcome.kind === "multiply" && (
+                  <span className="chip chip--static">
+                    −M = {groupBits(outcome.data.negMBinary)}
+                  </span>
+                )}
                 <span className="chip chip--static">
                   Q ={" "}
                   {groupBits(
@@ -351,9 +340,9 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                     <tr>
                       <th>STEP</th>
                       <th>ACTION</th>
-                      {hasCarry && <th>C</th>}
                       <th>A</th>
                       <th>Q</th>
+                      {hasQMinus1 && <th>Q₋₁</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -364,9 +353,9 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                       >
                         <td>{row.step}</td>
                         <td className="action">{row.action}</td>
-                        {hasCarry && <td>{row.c}</td>}
                         <td>{groupBits(row.a)}</td>
                         <td>{groupBits(row.q)}</td>
+                        {hasQMinus1 && <td>{row.qMinus1 ?? row.c}</td>}
                       </tr>
                     ))}
                   </tbody>

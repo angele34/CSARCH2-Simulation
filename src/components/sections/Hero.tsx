@@ -21,7 +21,7 @@ export function Hero() {
           </Link>
         </div>
         <div className="hero-meta" aria-label="Machine capabilities">
-          <span>2—64 BIT</span>
+          <span>2—64+ BIT</span>
           <span>UNSIGNED + TWO&apos;S COMPLEMENT</span>
           <span>FULL STEP TRACE</span>
         </div>
