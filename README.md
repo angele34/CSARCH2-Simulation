@@ -1,7 +1,7 @@
 <h1 align="center">CSARCH2 Integer Memory Simulation Machine</h1>
 
 <p align="center">
-  <a href="[https://integer-machine-simulation.vercel.app]">Live Demo</a> ·
+  <a href="https://integer-machine-simulation.vercel.app">Live Demo</a> ·
   <a href="[YOUTUBE_LINK]">Video Walkthrough</a> ·
   <a href="#test-cases-and-screenshots">Test Cases</a>
 </p>
