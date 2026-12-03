@@ -1,18 +1,40 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { divide } from "../core/divider";
-import { multiply } from "../core/multiplier";
-import type {
-  DivisionOutput,
-  MultiplicationOutput,
-  Notation,
-  Signedness,
-  TraceRow,
-} from "../core/types";
-import { checkBitWidth, groupBits, MAX_BITS, MIN_BITS } from "../utils/bits";
-import { parseOperand } from "../utils/parse";
 import { Link } from "../router";
 
 export type Operation = "multiply" | "divide";
+
+type Notation = "decimal" | "binary";
+type Signedness = "unsigned" | "signed";
+
+interface TraceRow {
+  step: string;
+  action: string;
+  c?: string;
+  a: string;
+  q: string;
+}
+
+interface MultiplicationOutput {
+  bits: number;
+  multiplicandBinary: string;
+  multiplierBinary: string;
+  rows: TraceRow[];
+  productBinary: string;
+  productDecimal: string;
+  notes: string[];
+}
+
+interface DivisionOutput {
+  bits: number;
+  divisorBinary: string;
+  dividendBinary: string;
+  rows: TraceRow[];
+  quotientBinary: string;
+  quotientDecimal: string;
+  remainderBinary: string;
+  remainderDecimal: string;
+  notes: string[];
+}
 
 /** What the last "Compute" produced. Errors remember which operation they belong to. */
 type Outcome =
@@ -30,7 +52,18 @@ interface Inputs {
   b: string;
 }
 
+const MIN_BITS = 2;
+const MAX_BITS = 256;
 const SIZE_PRESETS = [4, 8, 16, 32, 64];
+
+/** Groups a binary string in blocks of `size` digits counted from the right. */
+function groupBits(bin: string, size = 4): string {
+  const groups: string[] = [];
+  for (let end = bin.length; end > 0; end -= size) {
+    groups.unshift(bin.slice(Math.max(0, end - size), end));
+  }
+  return groups.join(" ");
+}
 
 /**
  * Validates the form and runs the chosen operation.
@@ -38,26 +71,12 @@ const SIZE_PRESETS = [4, 8, 16, 32, 64];
  * @returns a finished result or a readable error
  */
 function compute(inputs: Inputs): Outcome {
-  const { operation, notation, signedness, bitsText, a, b } = inputs;
-  const fail = (message: string): Outcome => ({ kind: "error", operation, message });
-
-  if (bitsText.trim() === "") return fail("Enter a data size in bits.");
-  const bits = Number(bitsText);
-  const sizeError = checkBitWidth(bits);
-  if (sizeError) return fail(sizeError);
-
-  const labelA = operation === "multiply" ? "Multiplicand" : "Dividend";
-  const labelB = operation === "multiply" ? "Multiplier" : "Divisor";
-  const first = parseOperand(a, notation, signedness, bits, labelA);
-  if (!first.ok) return fail(first.error);
-  const second = parseOperand(b, notation, signedness, bits, labelB);
-  if (!second.ok) return fail(second.error);
-
-  if (operation === "multiply") {
-    return { kind: "multiply", data: multiply(first.value, second.value, bits, signedness) };
-  }
-  const result = divide(first.value, second.value, bits, signedness);
-  return result.ok ? { kind: "divide", data: result.value } : fail(result.error);
+  // TODO: Wire up operand parsing, validation, and multiply/divide logic here.
+  return {
+    kind: "error",
+    operation: inputs.operation,
+    message: `${inputs.operation === "multiply" ? "Multiplier" : "Divider"} logic is not implemented yet.`,
+  };
 }
 
 /** The operation an outcome belongs to. */
@@ -280,7 +299,9 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
           <h3 className="panel-title">RESULT</h3>
 
           {!matches ? (
-            <p className="tool-hint">Press COMPUTE to run the {isMultiply ? "multiplier" : "divider"}.</p>
+            <p className="tool-hint">
+              Press COMPUTE to run the {isMultiply ? "multiplier" : "divider"}.
+            </p>
           ) : outcome.kind === "error" ? (
             <div className="error-chip" role="alert">
               <b>!</b> {outcome.message}
@@ -290,10 +311,20 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
               <div className="chip-row register-chips">
                 <span className="chip chip--static">n = {outcome.data.bits}</span>
                 <span className="chip chip--static">
-                  M = {groupBits(outcome.kind === "multiply" ? outcome.data.multiplicandBinary : outcome.data.divisorBinary)}
+                  M ={" "}
+                  {groupBits(
+                    outcome.kind === "multiply"
+                      ? outcome.data.multiplicandBinary
+                      : outcome.data.divisorBinary,
+                  )}
                 </span>
                 <span className="chip chip--static">
-                  Q = {groupBits(outcome.kind === "multiply" ? outcome.data.multiplierBinary : outcome.data.dividendBinary)}
+                  Q ={" "}
+                  {groupBits(
+                    outcome.kind === "multiply"
+                      ? outcome.data.multiplierBinary
+                      : outcome.data.dividendBinary,
+                  )}
                 </span>
               </div>
 
@@ -321,14 +352,24 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
               </div>
 
               <div className="stepper" role="group" aria-label="Trace controls">
-                <button type="button" className="chip" onClick={() => { setPlaying(false); setVisible(1); }}>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => {
+                    setPlaying(false);
+                    setVisible(1);
+                  }}
+                >
                   RESET
                 </button>
                 <button
                   type="button"
                   className="chip"
                   disabled={shown >= total}
-                  onClick={() => { setPlaying(false); setVisible(shown + 1); }}
+                  onClick={() => {
+                    setPlaying(false);
+                    setVisible(shown + 1);
+                  }}
                 >
                   STEP
                 </button>
@@ -342,7 +383,10 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                 <button
                   type="button"
                   className="chip"
-                  onClick={() => { setPlaying(false); setVisible(Number.MAX_SAFE_INTEGER); }}
+                  onClick={() => {
+                    setPlaying(false);
+                    setVisible(Number.MAX_SAFE_INTEGER);
+                  }}
                 >
                   SHOW ALL
                 </button>
@@ -364,7 +408,10 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
                   </thead>
                   <tbody>
                     {rows.slice(0, shown).map((row, index) => (
-                      <tr key={index} className={index === shown - 1 && shown < total ? "is-current" : undefined}>
+                      <tr
+                        key={index}
+                        className={index === shown - 1 && shown < total ? "is-current" : undefined}
+                      >
                         <td>{row.step}</td>
                         <td className="action">{row.action}</td>
                         {hasCarry && <td>{row.c}</td>}

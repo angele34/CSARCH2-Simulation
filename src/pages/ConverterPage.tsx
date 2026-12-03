@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { convertDecimal, type ConversionOutput, type Representation } from "../core/converter";
-import type { Result } from "../core/types";
-import { checkBitWidth, groupBits, MAX_BITS, MIN_BITS } from "../utils/bits";
+
+const MIN_BITS = 2;
+const MAX_BITS = 256;
 
 /** Data sizes offered as one-click shortcuts. */
 const SIZE_PRESETS = [4, 8, 16, 32, 64, 128];
@@ -15,16 +15,36 @@ const EXAMPLES: { value: string; bits: string }[] = [
   { value: "300", bits: "8" },
 ];
 
+type Result<T> = { ok: true; value: T } | { ok: false; error: string };
+
+type Representation =
+  | { ok: true; binary: string; range: string }
+  | { ok: false; error: string; range: string };
+
+interface ConversionOutput {
+  decimal: string;
+  bits: number;
+  unsigned: Representation;
+  signed: Representation;
+}
+
+/** Groups a binary string in blocks of `size` digits counted from the right. */
+function groupBits(bin: string, size = 4): string {
+  const groups: string[] = [];
+  for (let end = bin.length; end > 0; end -= size) {
+    groups.unshift(bin.slice(Math.max(0, end - size), end));
+  }
+  return groups.join(" ");
+}
+
 /**
  * Validates the size field, then converts the value.
- * @param value decimal text from the input field
- * @param bitsText data-size text from the input field
+ * @param _value decimal text from the input field
+ * @param _bitsText data-size text from the input field
  */
-function run(value: string, bitsText: string): Result<ConversionOutput> {
-  if (bitsText.trim() === "") return { ok: false, error: "Enter a data size in bits." };
-  const sizeError = checkBitWidth(Number(bitsText));
-  if (sizeError) return { ok: false, error: sizeError };
-  return convertDecimal(value, Number(bitsText));
+function run(_value: string, _bitsText: string): Result<ConversionOutput> {
+  // TODO: Wire up your bit-width validation and decimal-to-binary conversion logic here.
+  return { ok: false, error: "Converter logic is not implemented yet." };
 }
 
 /** One result card: the binary string, or the reason the value doesn't fit. */
