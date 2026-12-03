@@ -127,7 +127,7 @@ export function ConverterPage() {
 
   return (
     <main className="page section-shell">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <p className="section-index">CONVERTER / DEC → BIN</p>
         <div>
           <h2>Decimal to binary.</h2>
@@ -138,7 +138,7 @@ export function ConverterPage() {
         </div>
       </div>
 
-      <div className="tool-grid">
+      <div className="tool-grid" data-reveal data-reveal-delay="200">
         <form className="tool-panel" onSubmit={onSubmit} noValidate>
           <h3 className="panel-title">INPUT</h3>
 

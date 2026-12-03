@@ -131,7 +131,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
 
   return (
     <main className="page section-shell">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <p className="section-index">MULTIPLIER &amp; DIVIDER</p>
         <div>
           <h2>{isMultiply ? "Sequential circuit binary multiplier." : "Non-restoring divider."}</h2>
@@ -144,7 +144,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
       </div>
 
       <div className="tool-grid">
-        <form className="tool-panel" onSubmit={onSubmit} noValidate>
+        <form className="tool-panel" onSubmit={onSubmit} noValidate data-reveal data-reveal-delay="200">
           <h3 className="panel-title">INPUT</h3>
 
           <nav className="segmented" aria-label="Operation">
@@ -229,7 +229,7 @@ export function ArithmeticPage({ operation }: { operation: Operation }) {
           </button>
         </form>
 
-        <section className="tool-panel" aria-live="polite" aria-label="Computation result">
+        <section className="tool-panel" aria-live="polite" aria-label="Computation result" data-reveal data-reveal-delay="400">
           <h3 className="panel-title">RESULT</h3>
 
           {!matches ? (
