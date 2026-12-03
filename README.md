@@ -163,14 +163,6 @@ Then open the URL printed in the terminal (usually `http://localhost:5173`).
 | `npm run dev` | Start the Vite dev server with hot reload |
 | `npm run build` | Type-check with `tsc`, then create a production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
-
-### Deployment
-
-The site is deployed on Vercel. Import the repository and use the **Vite** framework preset (build command `npm run build`, output directory `dist`).
- 
-### Use the Live Version
- 
-Open the deployed site: **[\[Integer Machine Simulation\]](https://integer-machine-simulation.vercel.app)**
  
 ## How to Use
  
