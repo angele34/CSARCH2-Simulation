@@ -16,41 +16,9 @@ The machine has two parts:
 2. **Arithmetic Unit**: performs **multiplication** using a sequential circuit binary multiplier and **division** using the non-restoring algorithm, showing the register contents at every step.
  
 ## Team Members
- 
-<table>
-  <tr>
-    <td>
-      <a href="https://github.com/angele34">
-        <img src="https://github.com/angele34.png" width="60" height="60" style="border-radius: 50%;" alt="Angel Arwen E. Reyes"/>
-      </a>
-    </td>
-    <td><a href="https://github.com/angele34"><b>Angel Arwen E. Reyes</b></a></td>
-    <td>
-      <a href="https://github.com/andreajadyntan">
-        <img src="https://github.com/andreajadyntan.png" width="60" height="60" style="border-radius: 50%;" alt="Andrea Jadyn K. Tan"/>
-      </a>
-    </td>
-    <td><a href="https://github.com/andreajadyntan"><b>Andrea Jadyn K. Tan</b></a></td>
-    <td>
-      <a href="https://github.com/anieguo-collab">
-        <img src="https://github.com/anieguo-collab.png" width="60" height="60" style="border-radius: 50%;" alt="Anie H. Guo"/>
-      </a>
-    </td>
-    <td><a href="https://github.com/anieguo-collab"><b>Anie H. Guo</b></a></td>
-    <td>
-      <a href="https://github.com/La-sinn">
-        <img src="https://github.com/La-sinn.png" width="60" height="60" style="border-radius: 50%;" alt="Mark Canoso"/>
-      </a>
-    </td>
-    <td><a href="https://github.com/La-sinn"><b>Mark Canoso</b></a></td>
-    <td>
-      <a href="https://github.com/SavageFiend76">
-        <img src="https://github.com/SavageFiend76.png" width="60" height="60" style="border-radius: 50%;" alt="Ulrich Maeko L. Gonzales"/>
-      </a>
-    </td>
-    <td><a href="https://github.com/SavageFiend76"><b>Ulrich Maeko L. Gonzales</b></a></td>
-  </tr>
-</table>
+
+| <a href="https://github.com/angele34"><img src="https://wsrv.nl/?url=github.com/angele34.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Angel Arwen E. Reyes"/><br /><sub><b>Angel Arwen E. Reyes</b></sub></a> | <a href="https://github.com/andreajadyntan"><img src="https://wsrv.nl/?url=github.com/andreajadyntan.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Andrea Jadyn K. Tan"/><br /><sub><b>Andrea Jadyn K. Tan</b></sub></a> | <a href="https://github.com/anieguo-collab"><img src="https://wsrv.nl/?url=github.com/anieguo-collab.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Anie H. Guo"/><br /><sub><b>Anie H. Guo</b></sub></a> | <a href="https://github.com/La-sinn"><img src="https://wsrv.nl/?url=github.com/La-sinn.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Mark Canoso"/><br /><sub><b>Mark Canoso</b></sub></a> | <a href="https://github.com/SavageFiend76"><img src="https://wsrv.nl/?url=github.com/SavageFiend76.png&w=100&h=100&fit=cover&mask=circle" width="70" alt="Ulrich Maeko L. Gonzales"/><br /><sub><b>Ulrich Maeko L. Gonzales</b></sub></a> |
+| :---: | :---: | :---: | :---: | :---: |
 
 ## Contributing
 
