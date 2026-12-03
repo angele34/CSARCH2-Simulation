@@ -17,9 +17,40 @@ The machine has two parts:
  
 ## Team Members
  
-<a href="https://github.com/angele34/CSARCH2-Simulation/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=angele34/CSARCH2-Simulation" alt="Contributors" />
-</a>
+<table>
+  <tr>
+    <td>
+      <a href="https://github.com/angele34">
+        <img src="https://github.com/angele34.png" width="60" height="60" style="border-radius: 50%;" alt="Angel Arwen E. Reyes"/>
+      </a>
+    </td>
+    <td><a href="https://github.com/angele34"><b>Angel Arwen E. Reyes</b></a></td>
+    <td>
+      <a href="https://github.com/andreajadyntan">
+        <img src="https://github.com/andreajadyntan.png" width="60" height="60" style="border-radius: 50%;" alt="Andrea Jadyn K. Tan"/>
+      </a>
+    </td>
+    <td><a href="https://github.com/andreajadyntan"><b>Andrea Jadyn K. Tan</b></a></td>
+    <td>
+      <a href="https://github.com/anieguo-collab">
+        <img src="https://github.com/anieguo-collab.png" width="60" height="60" style="border-radius: 50%;" alt="Anie H. Guo"/>
+      </a>
+    </td>
+    <td><a href="https://github.com/anieguo-collab"><b>Anie H. Guo</b></a></td>
+    <td>
+      <a href="https://github.com/La-sinn">
+        <img src="https://github.com/La-sinn.png" width="60" height="60" style="border-radius: 50%;" alt="Mark Canoso"/>
+      </a>
+    </td>
+    <td><a href="https://github.com/La-sinn"><b>Mark Canoso</b></a></td>
+    <td>
+      <a href="https://github.com/SavageFiend76">
+        <img src="https://github.com/SavageFiend76.png" width="60" height="60" style="border-radius: 50%;" alt="Ulrich Maeko L. Gonzales"/>
+      </a>
+    </td>
+    <td><a href="https://github.com/SavageFiend76"><b>Ulrich Maeko L. Gonzales</b></a></td>
+  </tr>
+</table>
 
 ## Contributing
 
