@@ -4,8 +4,8 @@ export function Process() {
       <div className="section-intro">
         <p className="section-index">02 / HOW IT WORKS</p>
         <div>
-          <h2 id="process-title">From value to voltage.</h2>
-          <p>Every answer includes the complete path.</p>
+          <h2 id="process-title">Bit by bit, cycle by cycle.</h2>
+          <p>Every answer includes the complete register trace.</p>
         </div>
       </div>
       <div className="process-steps">
