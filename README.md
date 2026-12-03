@@ -1,7 +1,7 @@
 <h1 align="center">CSARCH2 Integer Memory Simulation Machine</h1>
 
 <p align="center">
-  <a href="[DEPLOYMENT_LINK]">Live Demo</a> ·
+  <a href="[https://integer-machine-simulation.vercel.app]">Live Demo</a> ·
   <a href="[YOUTUBE_LINK]">Video Walkthrough</a> ·
   <a href="#test-cases-and-screenshots">Test Cases</a>
 </p>
@@ -170,7 +170,7 @@ The site is deployed on Vercel. Import the repository and use the **Vite** frame
  
 ### Use the Live Version
  
-Open the deployed site: **[DEPLOYMENT_LINK]**
+Open the deployed site: **[\[Integer Machine Simulation\]](https://integer-machine-simulation.vercel.app)**
  
 ## How to Use
  
