@@ -5,7 +5,7 @@ export function Hero() {
     <main className="hero" id="top">
       <section className="hero-copy">
         <h1>
-          Watch integers computed <em>one bit at a time.</em>
+          Watch integers computed one<em>bit at a time.</em>
         </h1>
         <p className="description">
           Convert decimal to signed and unsigned binary, then run sequential multiplication and
