@@ -14,6 +14,13 @@ The machine has two parts:
  
 1. **Decimal-to-Binary Converter**: converts a decimal integer into its unsigned and signed (two's complement) binary representations for a chosen bit width, with out-of-range error checking.
 2. **Arithmetic Unit**: performs **multiplication** using a sequential circuit binary multiplier and **division** using the non-restoring algorithm, showing the register contents at every step.
+
+## Screenshots
+
+| ![ui-1](screenshots/ui/ui-1.png) | ![ui-2](screenshots/ui/ui-2.png) |
+|:--:|:--:|
+| ![ui-3](screenshots/ui/ui-3.png) | ![ui-4](screenshots/ui/ui-4.png) |
+| ![ui-5](screenshots/ui/ui-5.png) | ![ui-6](screenshots/ui/ui-6.png) |
  
 ## Team Members
 
