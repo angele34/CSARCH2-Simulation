@@ -3,14 +3,18 @@ import { BrandMark } from "./BrandMark";
 
 export function Header() {
   const { path, hash } = useRouter();
+  const onConverter = path === "/converter";
   const onArithmetic = ["/multiplier", "/divider", "/multiplier-divider"].includes(path);
   const onProcess = path === "/" && hash === "process";
+
+  const ctaTo = onConverter ? "/multiplier-divider" : "/converter";
+  const ctaLabel = onConverter ? "MULTIPLIER & DIVIDER" : "OPEN CONVERTER";
 
   return (
     <header className="site-header">
       <BrandMark />
       <nav aria-label="Page navigation">
-        <Link to="/converter" aria-current={path === "/converter" ? "page" : undefined}>
+        <Link to="/converter" aria-current={onConverter ? "page" : undefined}>
           CONVERTER
         </Link>
         <Link to="/multiplier-divider" aria-current={onArithmetic ? "page" : undefined}>
@@ -20,8 +24,8 @@ export function Header() {
           HOW IT WORKS
         </Link>
       </nav>
-      <Link className="header-action" to="/converter">
-        OPEN CONVERTER <span aria-hidden="true">↗</span>
+      <Link className="header-action" to={ctaTo}>
+        {ctaLabel} <span aria-hidden="true">→</span>
       </Link>
     </header>
   );
