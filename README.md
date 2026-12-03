@@ -178,41 +178,41 @@ All screenshots are stored in [`/screenshots`](./screenshots).
 |---|----------|-------|------|----------|------------|
 | 1 | Normal | `13` | 8 | U: `00001101`, S: `00001101` | `screenshots/conv-01.png` |
 | 2 | Normal (negative) | `-13` | 8 | S: `11110011`, unsigned: error | `screenshots/conv-02.png` |
-| 3 | Edge (zero) | `0` | 8 | `00000000` | `screenshots/conv-03.png` |
+| 3 | Edge (zero) | `0` | 8 | U: `00000000`, S: `00000000` | `screenshots/conv-03.png` |
 | 4 | Edge (max unsigned) | `255` | 8 | U: `11111111`, signed: error | `screenshots/conv-04.png` |
-| 5 | Edge (min signed) | `-128` | 8 | S: `10000000` | `screenshots/conv-05.png` |
+| 5 | Edge (min signed) | `-128` | 8 | U: error, S: `10000000` | `screenshots/conv-05.png` |
 | 6 | Error (out of range) | `300` | 8 | Out-of-bounds error | `screenshots/conv-06.png` |
-| 7 | Edge (smallest size) | `1` | 2 | `01` | `screenshots/conv-07.png` |
-| 8 | Large size | [value] | 64 | [expected] | `screenshots/conv-08.png` |
-| 9 | Beyond 64 bits | [value] | [size] | [expected] | `screenshots/conv-09.png` |
+| 7 | Edge (smallest size) | `1` | 2 | U: `01`, S: `01` | `screenshots/conv-07.png` |
+| 8 | Large size | `1000000000000` | 64 | U: `0000000000000000000000001110100011010100101001010001000000000000`, S: `0000000000000000000000001110100011010100101001010001000000000000` | `screenshots/conv-08.png` |
+| 9 | Beyond 64 bits | `-1` | 72 | U: error, S: `111111111111111111111111111111111111111111111111111111111111111111111111` | `screenshots/conv-09.png` |
 | 10 | Invalid input | `abc` | 8 | Validation error | `screenshots/conv-10.png` |
  
 ### Multiplication
  
-| # | Category | Operand 1 | Operand 2 | Bits | Format | Screenshot |
-|---|----------|-----------|-----------|------|--------|------------|
-| 1 | Normal | `7` | `3` | 4 | Decimal | `screenshots/mul-01.png` |
-| 2 | Binary input | `0111` | `0011` | 4 | Binary | `screenshots/mul-02.png` |
-| 3 | Negative operand | [value] | [value] | [n] | Decimal | `screenshots/mul-03.png` |
-| 4 | Both negative | [value] | [value] | [n] | Decimal | `screenshots/mul-04.png` |
-| 5 | Multiply by zero | `5` | `0` | 4 | Decimal | `screenshots/mul-05.png` |
-| 6 | Multiply by one | `5` | `1` | 4 | Decimal | `screenshots/mul-06.png` |
-| 7 | Max values | [value] | [value] | [n] | Decimal | `screenshots/mul-07.png` |
-| 8 | Operand out of range | [value] | [value] | [n] | Decimal | `screenshots/mul-08.png` |
+| # | Category | Operand 1 | Operand 2 | Bits | Format | Expected | Screenshot |
+|---|----------|-----------|-----------|------|--------|----------|------------|
+| 1 | Normal | `7` | `3` | 4 | Decimal | `00010101` (`21`) | `screenshots/mul-01.png` |
+| 2 | Binary input | `0111` | `0011` | 4 | Binary | `00010101` (`21`) | `screenshots/mul-02.png` |
+| 3 | Negative operand | `-6` | `3` | 4 | Decimal | `11101110` (`-18`) | `screenshots/mul-03.png` |
+| 4 | Both negative | `-5` | `-3` | 4 | Decimal | `00001111` (`15`) | `screenshots/mul-04.png` |
+| 5 | Multiply by zero | `5` | `0` | 4 | Decimal | `00000000` (`0`) | `screenshots/mul-05.png` |
+| 6 | Multiply by one | `5` | `1` | 4 | Decimal | `00000101` (`5`) | `screenshots/mul-06.png` |
+| 7 | Max values | `7` | `7` | 4 | Decimal | `00110001` (`49`) | `screenshots/mul-07.png` |
+| 8 | Operand out of range | `8` | `3` | 4 | Decimal | Out-of-bounds error | `screenshots/mul-08.png` |
  
 ### Division
  
-| # | Category | Dividend | Divisor | Bits | Format | Screenshot |
-|---|----------|----------|---------|------|--------|------------|
-| 1 | Normal | `7` | `2` | 4 | Decimal | `screenshots/div-01.png` |
-| 2 | Binary input | `0111` | `0010` | 4 | Binary | `screenshots/div-02.png` |
-| 3 | Exact division | `8` | `4` | 4 | Decimal | `screenshots/div-03.png` |
-| 4 | Negative dividend | [value] | [value] | [n] | Decimal | `screenshots/div-04.png` |
-| 5 | Negative divisor | [value] | [value] | [n] | Decimal | `screenshots/div-05.png` |
-| 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | `screenshots/div-06.png` |
-| 7 | Divide by zero | `5` | `0` | 4 | Decimal | `screenshots/div-07.png` |
-| 8 | Zero dividend | `0` | `5` | 4 | Decimal | `screenshots/div-08.png` |
- 
+| # | Category | Dividend | Divisor | Bits | Format | Expected | Screenshot |
+|---|----------|----------|---------|------|--------|----------|------------|
+| 1 | Normal | `7` | `2` | 4 | Decimal | Q: `0011` (`3`), A: `00001` (`1`) | `screenshots/div-01.png` |
+| 2 | Binary input | `0111` | `0010` | 4 | Binary | Q: `0011` (`3`), A: `00001` (`1`) | `screenshots/div-02.png` |
+| 3 | Exact division | `8` | `4` | 4 | Decimal | Q: `0010` (`2`), A: `00000` (`0`) | `screenshots/div-03.png` |
+| 4 | Negative dividend | `-7` | `2` | 4 | Decimal | Q: `1101` (`-3`), A: `11111` (`-1`) | `screenshots/div-04.png` |
+| 5 | Negative divisor | `7` | `-2` | 4 | Decimal | Q: `1101` (`-3`), A: `00001` (`1`) | `screenshots/div-05.png` |
+| 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | Q: `0000` (`0`), A: `00011` (`3`) | `screenshots/div-06.png` |
+| 7 | Divide by zero | `5` | `0` | 4 | Decimal | Error: Division by zero | `screenshots/div-07.png` |
+| 8 | Zero dividend | `0` | `5` | 4 | Decimal | Q: `0000` (`0`), A: `00000` (`0`) | `screenshots/div-08.png` |
+
 ## Video Walkthrough
  
 [![Video Walkthrough](https://img.youtube.com/vi/[VIDEO_ID]/0.jpg)]([YOUTUBE_LINK])
