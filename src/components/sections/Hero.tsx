@@ -4,7 +4,7 @@ import { MachinePreview } from "../MachinePreview";
 export function Hero() {
   return (
     <main className="hero" id="top">
-      <section className="hero-copy">
+      <section className="hero-copy" data-reveal>
         <h1>
           Watch integers computed one<em>bit at a time.</em>
         </h1>
@@ -26,7 +26,9 @@ export function Hero() {
           <span>FULL STEP TRACE</span>
         </div>
       </section>
-      <MachinePreview />
+      <div data-reveal data-reveal-delay="150">
+        <MachinePreview />
+      </div>
     </main>
   );
 }

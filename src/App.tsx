@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { useScrollReveal } from "./hooks/useScrollReveal";
 import { AmbientBits } from "./components/AmbientBits";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -33,6 +34,7 @@ function resolveRoute(path: string): { title: string; page: ReactNode } {
 /** Page chrome (background, header, footer) around the routed page. */
 function Shell() {
   const { path } = useRouter();
+  useScrollReveal(path);
   const { title, page } = resolveRoute(path);
 
   useEffect(() => {

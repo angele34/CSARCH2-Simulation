@@ -3,7 +3,7 @@ import { Link } from "../../router";
 export function Modules() {
   return (
     <section className="modules section-shell" id="modules" aria-labelledby="modules-title">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <p className="section-index">01 / SIMULATORS</p>
         <div>
           <h2 id="modules-title">Choose your machine.</h2>
@@ -11,7 +11,7 @@ export function Modules() {
         </div>
       </div>
       <div className="module-grid">
-        <article className="module-card module-card--converter" id="converter">
+        <article className="module-card module-card--converter" id="converter" data-reveal>
           <div className="card-topline">
             <span>CONVERTER</span>
             <span>DEC ↔ BIN</span>
@@ -43,6 +43,7 @@ export function Modules() {
         <article
           className="module-card module-card--arithmetic"
           id="multiplier-divider"
+          data-reveal data-reveal-delay="120"
         >
           <div className="card-topline">
             <span>MULTIPLIER &amp; DIVIDER</span>

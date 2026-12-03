@@ -1,7 +1,7 @@
 export function Process() {
   return (
     <section className="process section-shell" id="process" aria-labelledby="process-title">
-      <div className="section-intro">
+      <div className="section-intro" data-reveal>
         <p className="section-index">02 / HOW IT WORKS</p>
         <div>
           <h2 id="process-title">Bit by bit, cycle by cycle.</h2>
@@ -9,7 +9,7 @@ export function Process() {
         </div>
       </div>
       <div className="process-steps">
-        <article>
+        <article data-reveal data-reveal-delay="120">
           <div className="step-illustration step-illustration--input" aria-hidden="true">
             <span>OPERAND</span>
             <strong>42</strong>
@@ -19,7 +19,7 @@ export function Process() {
           <h3>Configure</h3>
           <p>Enter decimal or binary operands and choose a bit width (2 to 64+).</p>
         </article>
-        <article>
+        <article data-reveal data-reveal-delay="240">
           <div className="step-illustration step-illustration--controls" aria-hidden="true">
             <b>▶</b>
             <span>STEP</span>
