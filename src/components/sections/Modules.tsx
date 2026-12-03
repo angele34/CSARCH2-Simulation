@@ -7,7 +7,7 @@ export function Modules() {
         <p className="section-index">01 / SIMULATORS</p>
         <div>
           <h2 id="modules-title">Choose your machine.</h2>
-          <p>Two focused tools. No black boxes.</p>
+          <p>Two focused tools. Every step shown.</p>
         </div>
       </div>
       <div className="module-grid">
