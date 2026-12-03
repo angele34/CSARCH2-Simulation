@@ -189,29 +189,33 @@ All screenshots are stored in [`/screenshots`](./screenshots).
  
 ### Multiplication
  
+Operands are signed (two's complement), so the valid range for *n* bits is `-2^(n-1)` to `2^(n-1) - 1`. The product has 2*n* bits.
+ 
 | # | Category | Operand 1 | Operand 2 | Bits | Format | Expected | Screenshot |
 |---|----------|-----------|-----------|------|--------|----------|------------|
-| 1 | Normal | `7` | `3` | 4 | Decimal | `00010101` (`21`) | `screenshots/mul-01.png` |
-| 2 | Binary input | `0111` | `0011` | 4 | Binary | `00010101` (`21`) | `screenshots/mul-02.png` |
-| 3 | Negative operand | `-6` | `3` | 4 | Decimal | `11101110` (`-18`) | `screenshots/mul-03.png` |
-| 4 | Both negative | `-5` | `-3` | 4 | Decimal | `00001111` (`15`) | `screenshots/mul-04.png` |
-| 5 | Multiply by zero | `5` | `0` | 4 | Decimal | `00000000` (`0`) | `screenshots/mul-05.png` |
-| 6 | Multiply by one | `5` | `1` | 4 | Decimal | `00000101` (`5`) | `screenshots/mul-06.png` |
-| 7 | Max values | `7` | `7` | 4 | Decimal | `00110001` (`49`) | `screenshots/mul-07.png` |
-| 8 | Operand out of range | `8` | `3` | 4 | Decimal | Out-of-bounds error | `screenshots/mul-08.png` |
+| 1 | Normal | `7` | `3` | 4 | Decimal | `0001 0101` (21) | `screenshots/mul-01.png` |
+| 2 | Binary input | `0111` | `0011` | 4 | Binary | `0001 0101` (21) | `screenshots/mul-02.png` |
+| 3 | Negative operand | `-3` | `5` | 4 | Decimal | `1111 0001` (-15) | `screenshots/mul-03.png` |
+| 4 | Both negative | `-3` | `-2` | 4 | Decimal | `0000 0110` (6) | `screenshots/mul-04.png` |
+| 5 | Multiply by zero | `5` | `0` | 4 | Decimal | `0000 0000` (0) | `screenshots/mul-05.png` |
+| 6 | Multiply by one | `5` | `1` | 4 | Decimal | `0000 0101` (5) | `screenshots/mul-06.png` |
+| 7 | Max values (min × min) | `-8` | `-8` | 4 | Decimal | `0100 0000` (64) | `screenshots/mul-07.png` |
+| 8 | Operand out of range | `8` | `1` | 4 | Decimal | Error: `8` does not fit in 4-bit signed (-8 to 7) | `screenshots/mul-08.png` |
  
 ### Division
  
+Division is **unsigned only**: operands are `0` to `2^n - 1`, so negative values are rejected as out of range. The quotient and the remainder each have *n* bits.
+ 
 | # | Category | Dividend | Divisor | Bits | Format | Expected | Screenshot |
 |---|----------|----------|---------|------|--------|----------|------------|
-| 1 | Normal | `7` | `2` | 4 | Decimal | Q: `0011` (`3`), A: `00001` (`1`) | `screenshots/div-01.png` |
-| 2 | Binary input | `0111` | `0010` | 4 | Binary | Q: `0011` (`3`), A: `00001` (`1`) | `screenshots/div-02.png` |
-| 3 | Exact division | `8` | `4` | 4 | Decimal | Q: `0010` (`2`), A: `00000` (`0`) | `screenshots/div-03.png` |
-| 4 | Negative dividend | `-7` | `2` | 4 | Decimal | Q: `1101` (`-3`), A: `11111` (`-1`) | `screenshots/div-04.png` |
-| 5 | Negative divisor | `7` | `-2` | 4 | Decimal | Q: `1101` (`-3`), A: `00001` (`1`) | `screenshots/div-05.png` |
-| 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | Q: `0000` (`0`), A: `00011` (`3`) | `screenshots/div-06.png` |
-| 7 | Divide by zero | `5` | `0` | 4 | Decimal | Error: Division by zero | `screenshots/div-07.png` |
-| 8 | Zero dividend | `0` | `5` | 4 | Decimal | Q: `0000` (`0`), A: `00000` (`0`) | `screenshots/div-08.png` |
+| 1 | Normal | `7` | `2` | 4 | Decimal | Q `0011` (3), R `0001` (1) | `screenshots/div-01.png` |
+| 2 | Binary input | `0111` | `0010` | 4 | Binary | Q `0011` (3), R `0001` (1) | `screenshots/div-02.png` |
+| 3 | Exact division | `8` | `4` | 4 | Decimal | Q `0010` (2), R `0000` (0) | `screenshots/div-03.png` |
+| 4 | Negative dividend | `-7` | `2` | 4 | Decimal | Error: negative values are not allowed (unsigned only) | `screenshots/div-04.png` |
+| 5 | Negative divisor | `7` | `-2` | 4 | Decimal | Error: negative values are not allowed (unsigned only) | `screenshots/div-05.png` |
+| 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | Q `0000` (0), R `0011` (3) | `screenshots/div-06.png` |
+| 7 | Divide by zero | `5` | `0` | 4 | Decimal | Error: division by zero | `screenshots/div-07.png` |
+| 8 | Zero dividend | `0` | `5` | 4 | Decimal | Q `0000` (0), R `0000` (0) | `screenshots/div-08.png` |
 
 ## Video Walkthrough
  
