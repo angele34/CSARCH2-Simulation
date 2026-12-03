@@ -16,3 +16,11 @@
   font-size: 10px;
   letter-spacing: 0.1em;
 }
+
+.site-footer > div a {
+  transition: color 160ms ease;
+}
+
+.site-footer > div a:hover {
+  color: var(--text);
+}
