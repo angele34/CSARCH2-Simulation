@@ -14,7 +14,11 @@ export default function App() {
   return (
     <div className="app">
       <AmbientBits variant="mono" />
-      <div className="aurora" aria-hidden="true" />
+      <div className="aurora" aria-hidden="true">
+        <span className="aurora__coral" />
+        <span className="aurora__blue" />
+        <span className="aurora__deep" />
+      </div>
       <Header />
       <Hero />
       <Modules />

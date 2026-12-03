@@ -16,14 +16,55 @@
   width: 85vw;
   height: 610px;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 13% 54%, rgba(239, 136, 111, 0.72), transparent 32%),
-    radial-gradient(ellipse at 55% 52%, rgba(44, 136, 226, 0.55), transparent 40%),
-    radial-gradient(ellipse at 72% 60%, rgba(19, 100, 178, 0.35), transparent 34%);
-  filter: blur(65px);
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aurora__coral {
+  left: -12%; top: 4%; width: 50%; height: 100%;
+  background: radial-gradient(closest-side,
+    rgba(239, 136, 111, 0.72), rgba(239, 136, 111, 0.3) 55%, rgba(239, 136, 111, 0));
+  animation: aurora-drift-a 14s ease-in-out infinite;
+}
+
+.aurora__blue {
+  left: 25%; top: -2%; width: 62%; height: 108%;
+  background: radial-gradient(closest-side,
+    rgba(44, 136, 226, 0.55), rgba(44, 136, 226, 0.22) 55%, rgba(44, 136, 226, 0));
+  animation: aurora-drift-b 18s ease-in-out infinite;
+}
+
+.aurora__deep {
+  left: 47%; top: 8%; width: 50%; height: 92%;
+  background: radial-gradient(closest-side,
+    rgba(19, 100, 178, 0.45), rgba(19, 100, 178, 0.18) 55%, rgba(19, 100, 178, 0));
+  animation: aurora-drift-c 16s ease-in-out infinite;
+}
+
+/* Each blob follows a different path, so the colors keep trading places. */
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(34vw, -50px, 0) scale(1.3); }
+  66% { transform: translate3d(14vw, 90px, 0) scale(0.85); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  40% { transform: translate3d(-24vw, 70px, 0) scale(0.8); }
+  75% { transform: translate3d(10vw, -60px, 0) scale(1.25); }
+}
+@keyframes aurora-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); }
+  50% { transform: translate3d(-34vw, -60px, 0) scale(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span { animation: none; }
+}
 /* Soft glow that follows the cursor. Moved with transform/opacity only (GPU-composited). */
 .ambient-glow {
   position: fixed;
