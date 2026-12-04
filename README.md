@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://integer-machine-simulation.vercel.app">Live Demo</a> ·
-  <a href="[YOUTUBE_LINK]">Video Walkthrough</a> ·
+  <a href="https://www.youtube.com/watch?v=NgxZW1pnUjY">Video Walkthrough</a> ·
   <a href="#test-cases-and-screenshots">Test Cases</a>
 </p>
 
@@ -218,14 +218,6 @@ Division is **unsigned only**: operands are `0` to `2^n - 1`, so negative values
 | 6 | Dividend smaller than divisor | `3` | `7` | 4 | Decimal | Q `0000` (0), R `0011` (3) | `screenshots/div-06.png` |
 | 7 | Divide by zero | `5` | `0` | 4 | Decimal | Error: division by zero | `screenshots/div-07.png` |
 | 8 | Zero dividend | `0` | `5` | 4 | Decimal | Q `0000` (0), R `0000` (0) | `screenshots/div-08.png` |
-
-## Video Walkthrough
- 
-[![Video Walkthrough](https://img.youtube.com/vi/[VIDEO_ID]/0.jpg)]([YOUTUBE_LINK])
- 
-**Link:** [YOUTUBE_LINK]
- 
-The video (5 to 8 minutes) demonstrates the program working correctly and covers normal cases, special cases, edge cases, and different inputs for all features.
  
 ## Project Structure
  
