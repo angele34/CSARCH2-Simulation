@@ -61,7 +61,6 @@ Check out [CONTRIBUTING.md](CONTRIBUTING.md) for our Git, Issue, branch, commit,
 - **Non-restoring division** with step-by-step register trace
 - Final result shown in binary and decimal
 - Input validation (empty input, invalid characters, division by zero, operand too large for the chosen size)
-- Responsive landing page with an interactive bit-grid background (respects `prefers-reduced-motion`)
 
 ## Specifications
  
